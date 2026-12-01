@@ -70,6 +70,7 @@ below reflects that reality.
 | [0023](0023-markdown-tables-and-inline-protection.md) | Markdown tables, protected inline spans, and ordered-list start numbers | Accepted | 2026-10-26 |
 | [0024](0024-markdown-link-destinations-and-url-schemes.md) | Markdown link destinations, URL scheme allow-list, escapes, and multi-line blockquotes | Accepted | 2026-11-04 |
 | [0025](0025-dotnet-11-platform-and-lean-runtime.md) | .NET 11 platform, in-process reader tracking, and native telemetry | Accepted | 2026-11-24 |
+| [0026](0026-post-markdown-export.md) | Post Markdown export: copy and view | Accepted | 2026-12-01 |
 
 ## SOLID and "shortcuts" review
 

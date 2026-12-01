@@ -125,30 +125,75 @@ function sharePost(title) {
         }).catch(function(err) {
             if (err.name !== 'AbortError') {
                 console.warn('Share failed, falling back to clipboard:', err.message);
-                copyToClipboard(url, shareBtn);
+                copyToClipboard(url, shareBtn, 'Link copied!');
             }
         });
     } else {
-        copyToClipboard(url, shareBtn);
+        copyToClipboard(url, shareBtn, 'Link copied!');
     }
 }
 
-function copyToClipboard(url, shareBtn) {
+function copyPostMarkdown(button) {
+    var markdownUrl = button.dataset.markdownUrl;
+
+    var fetchMarkdown = function() {
+        return fetch(markdownUrl, { credentials: 'same-origin' }).then(function(response) {
+            if (!response.ok) {
+                throw new Error('HTTP ' + response.status);
+            }
+            return response.text();
+        });
+    };
+
+    var copyFetchedMarkdown = function() {
+        fetchMarkdown().then(function(markdown) {
+            copyToClipboard(markdown, button, 'Copied!');
+        }).catch(function(err) {
+            console.error('Markdown fetch failed:', err);
+            showShareError(button, 'Copy failed');
+        });
+    };
+
+    var canWriteClipboardItem = window.isSecureContext &&
+        typeof window.ClipboardItem === 'function' &&
+        navigator.clipboard &&
+        typeof navigator.clipboard.write === 'function';
+
+    if (!canWriteClipboardItem) {
+        copyFetchedMarkdown();
+        return;
+    }
+
+    var item = new ClipboardItem({
+        'text/plain': fetchMarkdown().then(function(markdown) {
+            return new Blob([markdown], { type: 'text/plain' });
+        })
+    });
+
+    navigator.clipboard.write([item]).then(function() {
+        showShareSuccess(button, 'Copied!');
+    }).catch(function(err) {
+        console.warn('Clipboard write failed, retrying with text:', err);
+        copyFetchedMarkdown();
+    });
+}
+
+function copyToClipboard(text, button, successMessage) {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(url).then(function() {
-            showShareSuccess(shareBtn, 'Link copied!');
+        navigator.clipboard.writeText(text).then(function() {
+            showShareSuccess(button, successMessage);
         }).catch(function(err) {
             console.error('Clipboard API failed:', err);
-            fallbackCopyToClipboard(url, shareBtn);
+            fallbackCopyToClipboard(text, button, successMessage);
         });
     } else {
-        fallbackCopyToClipboard(url, shareBtn);
+        fallbackCopyToClipboard(text, button, successMessage);
     }
 }
 
-function fallbackCopyToClipboard(url, shareBtn) {
+function fallbackCopyToClipboard(text, button, successMessage) {
     var textArea = document.createElement('textarea');
-    textArea.value = url;
+    textArea.value = text;
     
     textArea.style.cssText = 'position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:none;outline:none;box-shadow:none;background:transparent;';
     
@@ -176,14 +221,14 @@ function fallbackCopyToClipboard(url, shareBtn) {
     document.body.removeChild(textArea);
 
     if (successful) {
-        showShareSuccess(shareBtn, 'Link copied!');
+        showShareSuccess(button, successMessage);
     } else {
-        showShareError(shareBtn, 'Copy failed');
+        showShareError(button, 'Copy failed');
     }
 }
 
 function showShareSuccess(shareBtn, message) {
-    if (!shareBtn) return;
+    if (!shareBtn || isShowingFeedback(shareBtn)) return;
 
     var originalHTML = shareBtn.innerHTML;
     shareBtn.classList.add('success');
@@ -196,7 +241,7 @@ function showShareSuccess(shareBtn, message) {
 }
 
 function showShareError(shareBtn, message) {
-    if (!shareBtn) return;
+    if (!shareBtn || isShowingFeedback(shareBtn)) return;
 
     var originalHTML = shareBtn.innerHTML;
     shareBtn.classList.add('error');
@@ -206,6 +251,10 @@ function showShareError(shareBtn, message) {
         shareBtn.classList.remove('error');
         shareBtn.innerHTML = originalHTML;
     }, 2000);
+}
+
+function isShowingFeedback(button) {
+    return button.classList.contains('success') || button.classList.contains('error');
 }
 
 window.themeManager.applyTheme(window.themeManager.initialTheme());

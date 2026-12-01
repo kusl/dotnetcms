@@ -13,6 +13,7 @@ A lightweight, self-hosted blog engine built with .NET 11 and Blazor Server, fol
 - Admin area: dashboard, post editor with live preview, image library, user management, password change.
 - Live "people reading now" counts, pushed to each reader over their existing Blazor circuit.
 - RSS 2.0 feed at `/feed.xml` with full post content.
+- Every post is also available as Markdown at `/post/{slug}.md`: the title as a heading, the summary as a blockquote, then the body as written. Post pages have **Copy Markdown** and **View Markdown** next to **Share**.
 - Six themes (light, dark, sepia, nord, solarized light, dracula), persisted in `localStorage`.
 - SEO metadata: Open Graph, Twitter cards, JSON-LD, canonical URLs.
 - Cookie authentication with login rate limiting that slows attackers down but never locks anyone out.
@@ -40,7 +41,7 @@ Notable choices:
 
 ## Quick start
 
-Requires the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0). `src/global.json` accepts 11.0.100-rc.3 or any later 11.0 SDK, so a machine that only has RC 3 still builds; CI uses the latest stable 11.0 SDK.
+Requires the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0). `src/global.json` requires the stable 11.0.100 SDK or any later 11.0 feature band; prerelease SDKs are not used. CI uses the latest stable 11.0 SDK.
 
 ```bash
 git clone https://github.com/kusl/dotnetcms.git
@@ -173,6 +174,7 @@ Database and file cleanup run independently, so a failure in one does not skip t
 | Endpoint | Purpose |
 |----------|---------|
 | `GET /feed.xml` | RSS 2.0 feed of the 20 newest published posts (cached 10 minutes) |
+| `GET /post/{slug}.md` | Published post as Markdown (`text/plain; charset=utf-8`); 404 for drafts and unknown slugs |
 | `GET /api/images/{id}` | Image bytes |
 | `POST /account/login` | Form login (rate limited outside Development) |
 | `POST /logout` | Sign out (requires authentication) |

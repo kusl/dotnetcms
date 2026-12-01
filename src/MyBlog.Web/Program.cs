@@ -176,6 +176,7 @@ app.MapGet("/api/images/{id:guid}", async (Guid id, IImageRepository imageReposi
 });
 
 app.MapRssEndpoints();
+app.MapPostMarkdownEndpoints();
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();

@@ -86,3 +86,115 @@ Download .NET:
   https://aka.ms/dotnet/download
 kushal@fedora:~/src/dotnet/MyWeatherStudio$ 
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+Post pages now have **Copy Markdown** and **View Markdown** buttons next to **Share**, and `global.json` is pinned to the stable 11.0.100 SDK. I couldn't build it or run the tests here because this sandbox can't download the .NET SDK or NuGet packages. Please run `./run.sh` before you push.
+
+I did try the page itself in a browser. With the real `site.js` and CSS on a mock page, Copy Markdown put the right text on the clipboard. Wide screens show everything on one row. On phones the buttons wrap onto a second line, and every button stays big enough to tap.
+
+**How it works**
+
+- **The Markdown:** each post is now available at `/post/{slug}.md`, laid out like this:
+  ```
+  # Title
+
+  > Summary
+
+  Body as written
+  ```
+  Drafts and unknown slugs return 404, the same as the normal page.
+- **New files:**
+  - `src/MyBlog.Core/Services/PostMarkdownComposer.cs` builds the text above.
+  - `src/MyBlog.Web/Endpoints/PostMarkdownEndpoints.cs` serves it and holds the URL, so the link, the copy button and the head tag all use one path.
+- **Content type:** it's served as plain text rather than `text/markdown`, because some browsers download `text/markdown` instead of showing it, which would break "View".
+- **View Markdown** opens in a new tab. Without that, Blazor catches the click and shows its not-found page for `x.md`.
+- **Copy Markdown** works in Safari too. If the browser's newer copy method is missing or fails, it falls back to the copy code Share already uses.
+- **Share fix:** the copy code now takes the text and message as inputs, so Share and Copy Markdown share it. Clicking twice within 2 seconds used to leave the "Copied!" checkmark on the button for good; that's fixed.
+- **`src/global.json`:** `11.0.100`, `allowPrerelease: false`, `rollForward: latestFeature`.
+- **Tests:** unit tests for the Markdown layout, and integration tests for the endpoint: published post, draft returns 404, missing post returns 404, and the response headers.
+- **Docs:** I added ADR-0026 and its row in the ADR index. I added dated amendment notes to ADR-0020 and ADR-0025 about the stable SDK. The README now covers the new feature, the new endpoint and the updated SDK requirement.
+
+Nothing needs deleting.
+
+Files are in the archive (extract at the repo root):
+- dotnetcms-markdown-export.tar.gz
+
+06
+16
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

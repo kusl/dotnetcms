@@ -67,3 +67,5 @@ This removes one WebSocket and one loopback HTTP connection per reader. It also 
 Supersedes ADR-0014. Amends ADR-0015, ADR-0017, ADR-0018, ADR-0019 and ADR-0020. Resolves `solid-review.md` recommendations 5, 6 and 7.
 
 **Y-statement:** In the context of moving to .NET 11 and asking what we would build from scratch today, facing packages the framework now provides, a loopback SignalR client, telemetry with no consumer and an N+1 feed query, we decided for `net11.0`, framework-native telemetry, in-process reader tracking and a single feed query, and neglected staying on .NET 10 and adopting C# 15 features for their own sake, to achieve a smaller dependency graph and less runtime work with unchanged data and output, accepting an STS release and a temporary RC/GA SDK split, because each removed piece had a concrete cost and no remaining benefit.
+
+> **Amendment (2026-12-01):** the development machine now has the stable SDK 11.0.100. `src/global.json` sets `11.0.100` with `allowPrerelease: false` and `rollForward: latestFeature`, so local builds and CI use the same stable SDK line and the RC/GA split above no longer applies.
