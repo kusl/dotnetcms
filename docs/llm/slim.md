@@ -585,8 +585,8 @@ printf '%s\n' "$SUMMARY" >&2
 ```json src/global.json
 {
   "sdk": {
-    "version": "11.0.100-rc.3.26522.148",
-    "allowPrerelease": true,
+    "version": "11.0.100",
+    "allowPrerelease": false,
     "rollForward": "latestFeature"
   },
   "test": {
@@ -1475,6 +1475,55 @@ public sealed partial class MarkdownService(
     private static partial Regex ProtectedTokenPattern();
 }
 ````
+
+```csharp src/MyBlog.Core/Services/PostMarkdownComposer.cs
+using System.Text;
+using MyBlog.Core.Models;
+
+namespace MyBlog.Core.Services;
+
+public static class PostMarkdownComposer
+{
+    private const char LineFeed = '\n';
+
+    public static string Compose(PostDetailDto post)
+    {
+        ArgumentNullException.ThrowIfNull(post);
+
+        var builder = new StringBuilder();
+        builder.Append("# ").Append(ToSingleLine(post.Title)).Append(LineFeed);
+
+        var summary = post.Summary.ReplaceLineEndings("\n").Trim();
+        if (summary.Length > 0)
+        {
+            builder.Append(LineFeed);
+            foreach (var line in summary.Split(LineFeed))
+            {
+                var trimmed = line.TrimEnd();
+                if (trimmed.Length > 0)
+                {
+                    builder.Append("> ").Append(trimmed).Append(LineFeed);
+                }
+                else
+                {
+                    builder.Append('>').Append(LineFeed);
+                }
+            }
+        }
+
+        var content = post.Content.ReplaceLineEndings("\n").Trim(LineFeed).TrimEnd();
+        if (content.Length > 0)
+        {
+            builder.Append(LineFeed).Append(content).Append(LineFeed);
+        }
+
+        return builder.ToString();
+    }
+
+    private static string ToSingleLine(string value) =>
+        string.Join(' ', value.ReplaceLineEndings("\n").Split(LineFeed, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+}
+```
 
 ```csharp src/MyBlog.Core/Services/SlugService.cs
 using System.Globalization;
@@ -5613,6 +5662,139 @@ public class PasswordChangeTests : IAsyncDisposable
 }
 ```
 
+```csharp src/MyBlog.Tests/Integration/PostMarkdownEndpointTests.cs
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.EntityFrameworkCore;
+using MyBlog.Core.Models;
+using MyBlog.Infrastructure.Data;
+using MyBlog.Infrastructure.Repositories;
+using MyBlog.Web.Endpoints;
+using Xunit;
+
+namespace MyBlog.Tests.Integration;
+
+public class PostMarkdownEndpointTests : IAsyncDisposable
+{
+    private readonly BlogDbContext _context;
+    private readonly PostRepository _postRepository;
+    private readonly User _testUser;
+
+    public PostMarkdownEndpointTests()
+    {
+        var options = new DbContextOptionsBuilder<BlogDbContext>()
+            .UseSqlite("Data Source=:memory:")
+            .Options;
+
+        _context = new BlogDbContext(options);
+        _context.Database.OpenConnection();
+        _context.Database.EnsureCreated();
+
+        _testUser = new User
+        {
+            Id = Guid.NewGuid(),
+            Username = "testuser",
+            PasswordHash = "hash",
+            Email = "test@example.com",
+            DisplayName = "Test User",
+            CreatedAtUtc = DateTime.UtcNow
+        };
+        _context.Users.Add(_testUser);
+        _context.SaveChanges();
+
+        _postRepository = new PostRepository(_context);
+    }
+
+    public async ValueTask DisposeAsync() => await _context.DisposeAsync();
+
+    [Fact]
+    public void GetPath_AppendsMarkdownExtensionToPostPath()
+    {
+        Assert.Equal("/post/hello-world.md", PostMarkdownEndpoints.GetPath("hello-world"));
+    }
+
+    [Fact]
+    public async Task GetPostMarkdown_PublishedPost_ReturnsTitleSummaryAndContent()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await CreateTestPost("hello-world", "Hello World", "The summary", "Body **text**", isPublished: true, ct);
+
+        var result = await PostMarkdownEndpoints.GetPostMarkdownAsync("hello-world", CreateHttpContext(ct), _postRepository);
+
+        var content = Assert.IsType<ContentHttpResult>(result);
+        Assert.Equal("# Hello World\n\n> The summary\n\nBody **text**\n", content.ResponseContent);
+    }
+
+    [Fact]
+    public async Task GetPostMarkdown_PublishedPost_UsesUtf8PlainTextInline()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await CreateTestPost("hello-world", "Hello World", "The summary", "Body", isPublished: true, ct);
+        var httpContext = CreateHttpContext(ct);
+
+        var result = await PostMarkdownEndpoints.GetPostMarkdownAsync("hello-world", httpContext, _postRepository);
+
+        var content = Assert.IsType<ContentHttpResult>(result);
+        Assert.NotNull(content.ContentType);
+        Assert.StartsWith(PostMarkdownEndpoints.MediaType, content.ContentType);
+        Assert.Contains("utf-8", content.ContentType, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("nosniff", httpContext.Response.Headers.XContentTypeOptions.ToString());
+        Assert.StartsWith("inline", httpContext.Response.Headers.ContentDisposition.ToString());
+        Assert.Contains("hello-world.md", httpContext.Response.Headers.ContentDisposition.ToString());
+    }
+
+    [Fact]
+    public async Task GetPostMarkdown_DraftPost_ReturnsNotFound()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        await CreateTestPost("draft", "Draft", "Summary", "Body", isPublished: false, ct);
+
+        var result = await PostMarkdownEndpoints.GetPostMarkdownAsync("draft", CreateHttpContext(ct), _postRepository);
+
+        Assert.IsType<NotFound>(result);
+    }
+
+    [Fact]
+    public async Task GetPostMarkdown_MissingPost_ReturnsNotFound()
+    {
+        var ct = TestContext.Current.CancellationToken;
+
+        var result = await PostMarkdownEndpoints.GetPostMarkdownAsync("missing", CreateHttpContext(ct), _postRepository);
+
+        Assert.IsType<NotFound>(result);
+    }
+
+    private static DefaultHttpContext CreateHttpContext(CancellationToken ct) =>
+        new() { RequestAborted = ct };
+
+    private async Task CreateTestPost(
+        string slug,
+        string title,
+        string summary,
+        string content,
+        bool isPublished,
+        CancellationToken ct)
+    {
+        var post = new Post
+        {
+            Id = Guid.NewGuid(),
+            Title = title,
+            Slug = slug,
+            Content = content,
+            Summary = summary,
+            AuthorId = _testUser.Id,
+            CreatedAtUtc = DateTime.UtcNow,
+            UpdatedAtUtc = DateTime.UtcNow,
+            IsPublished = isPublished,
+            PublishedAtUtc = isPublished ? DateTime.UtcNow : null
+        };
+
+        _context.Posts.Add(post);
+        await _context.SaveChangesAsync(ct);
+    }
+}
+```
+
 ```csharp src/MyBlog.Tests/Integration/PostRepositoryExtendedTests.cs
 using Microsoft.EntityFrameworkCore;
 using MyBlog.Core.Models;
@@ -8821,6 +9003,118 @@ public class PasswordServiceTests
     }
 }
 ```
+
+````csharp src/MyBlog.Tests/Unit/PostMarkdownComposerTests.cs
+using MyBlog.Core.Models;
+using MyBlog.Core.Services;
+using Xunit;
+
+namespace MyBlog.Tests.Unit;
+
+public class PostMarkdownComposerTests
+{
+    [Fact]
+    public void Compose_WithTitleSummaryAndContent_ReturnsHeadingBlockquoteAndBody()
+    {
+        var post = CreatePost("Hello World", "A short summary", "First paragraph\n\nSecond paragraph");
+
+        var result = PostMarkdownComposer.Compose(post);
+
+        Assert.Equal("# Hello World\n\n> A short summary\n\nFirst paragraph\n\nSecond paragraph\n", result);
+    }
+
+    [Fact]
+    public void Compose_WithEmptySummary_OmitsBlockquote()
+    {
+        var post = CreatePost("Title", "   ", "Body");
+
+        var result = PostMarkdownComposer.Compose(post);
+
+        Assert.Equal("# Title\n\nBody\n", result);
+    }
+
+    [Fact]
+    public void Compose_WithMultiLineSummary_QuotesEveryLine()
+    {
+        var post = CreatePost("Title", "Line one\n\nLine two", "Body");
+
+        var result = PostMarkdownComposer.Compose(post);
+
+        Assert.Equal("# Title\n\n> Line one\n>\n> Line two\n\nBody\n", result);
+    }
+
+    [Fact]
+    public void Compose_WithEmptyContent_EndsAfterSummary()
+    {
+        var post = CreatePost("Title", "Summary", "");
+
+        var result = PostMarkdownComposer.Compose(post);
+
+        Assert.Equal("# Title\n\n> Summary\n", result);
+    }
+
+    [Fact]
+    public void Compose_WithMultiLineTitle_CollapsesToSingleLine()
+    {
+        var post = CreatePost("  First\r\n  Second  ", "Summary", "Body");
+
+        var result = PostMarkdownComposer.Compose(post);
+
+        Assert.StartsWith("# First Second\n\n", result);
+    }
+
+    [Fact]
+    public void Compose_WithWindowsLineEndings_NormalizesToLineFeed()
+    {
+        var post = CreatePost("Title", "One\r\nTwo", "Para one\r\n\r\nPara two\r\n");
+
+        var result = PostMarkdownComposer.Compose(post);
+
+        Assert.DoesNotContain("\r", result);
+        Assert.Equal("# Title\n\n> One\n> Two\n\nPara one\n\nPara two\n", result);
+    }
+
+    [Fact]
+    public void Compose_TrimsSurroundingBlankLinesFromContent()
+    {
+        var post = CreatePost("Title", "Summary", "\n\n## Heading\n\n```\ncode\n```\n\n\n");
+
+        var result = PostMarkdownComposer.Compose(post);
+
+        Assert.Equal("# Title\n\n> Summary\n\n## Heading\n\n```\ncode\n```\n", result);
+    }
+
+    [Fact]
+    public void Compose_PreservesContentMarkdownVerbatim()
+    {
+        const string content = "Text with **bold**, `code`, [link](https://example.com) and <b>html</b>\n\n- item\n- item";
+        var post = CreatePost("Title", "Summary", content);
+
+        var result = PostMarkdownComposer.Compose(post);
+
+        Assert.EndsWith(content + "\n", result);
+    }
+
+    [Fact]
+    public void Compose_WithNullPost_Throws()
+    {
+        Assert.Throws<ArgumentNullException>(() => PostMarkdownComposer.Compose(null!));
+    }
+
+    private static PostDetailDto CreatePost(string title, string summary, string content) =>
+        new(
+            Guid.NewGuid(),
+            title,
+            "slug",
+            content,
+            summary,
+            "Author",
+            DateTime.UtcNow,
+            DateTime.UtcNow,
+            DateTime.UtcNow,
+            true);
+}
+````
 
 ```csharp src/MyBlog.Tests/Unit/ReaderTrackingServiceTests.cs
 using MyBlog.Infrastructure.Services;
@@ -12110,6 +12404,7 @@ else
 ```razor src/MyBlog.Web/Components/Pages/PostDetail.razor
 @page "/post/{Slug}"
 @using System.Text.Json.Nodes
+@using MyBlog.Web.Endpoints
 @inject IPostRepository PostRepository
 @inject IMarkdownService MarkdownService
 @inject NavigationManager Navigation
@@ -12138,6 +12433,7 @@ else
         <meta name="description" content="@_post.Summary" />
         <meta name="author" content="@_post.AuthorDisplayName" />
         <link rel="canonical" href="@_currentUrl" />
+        <link rel="alternate" type="text/markdown" title="@_post.Title" href="@_markdownPath" />
 
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content="@(Configuration["Application:Title"] ?? "MyBlog")" />
@@ -12181,16 +12477,34 @@ else
 
                 <ReaderBadge Slug="@Slug" />
 
-                <button type="button" class="btn-link share-btn" data-title="@_post.Title" onclick="sharePost(this.dataset.title)">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="18" cy="5" r="3"></circle>
-                        <circle cx="6" cy="12" r="3"></circle>
-                        <circle cx="18" cy="19" r="3"></circle>
-                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                    </svg>
-                    Share
-                </button>
+                <div class="post-actions">
+                    <button type="button" class="btn-link post-action share-btn" data-title="@_post.Title" onclick="sharePost(this.dataset.title)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                        Share
+                    </button>
+                    <button type="button" class="btn-link post-action" data-markdown-url="@_markdownPath" onclick="copyPostMarkdown(this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy Markdown
+                    </button>
+                    <a class="post-action" href="@_markdownPath" target="_blank" rel="noopener">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                        View Markdown
+                    </a>
+                </div>
             </div>
         </header>
 
@@ -12209,6 +12523,7 @@ else
     private PostDetailDto? _post;
     private bool _notFound;
     private string _currentUrl = "";
+    private string _markdownPath = "";
     private string? _previewImage;
 
     private string GetJsonLd()
@@ -12263,6 +12578,7 @@ else
         if (_post is not null)
         {
             _currentUrl = Navigation.Uri;
+            _markdownPath = PostMarkdownEndpoints.GetPath(_post.Slug);
 
             var url = MarkdownService.GetImageUrls(_post.Content).FirstOrDefault();
             if (url is not null)
@@ -12282,8 +12598,14 @@ else
 ```
 
 ```css src/MyBlog.Web/Components/Pages/PostDetail.razor.css
+.post-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+}
 
-.share-btn {
+.post-action {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
@@ -12295,28 +12617,30 @@ else
     cursor: pointer;
     min-height: 44px;
     border-radius: var(--radius);
+    white-space: nowrap;
+    text-decoration: none;
     transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.share-btn:hover {
+.post-action:hover {
     color: var(--color-primary);
     background-color: var(--color-bg-alt);
     text-decoration: none;
 }
 
-.share-btn:active {
+.post-action:active {
     transform: scale(0.95);
 }
 
-.share-btn svg {
+.post-action svg {
     flex-shrink: 0;
 }
 
-.share-btn.success {
+.post-action.success {
     color: var(--color-success);
 }
 
-.share-btn.error {
+.post-action.error {
     color: var(--color-danger);
 }
 
@@ -12330,9 +12654,12 @@ article {
         line-height: 1.3;
     }
 
-    .share-btn {
-        padding: 0.75rem;
+    .post-actions {
         margin: -0.25rem;
+    }
+
+    .post-action {
+        padding: 0.75rem 0.5rem;
     }
 }
 ```
@@ -12907,6 +13234,49 @@ EXPOSE 5000
 ENTRYPOINT ["dotnet", "MyBlog.Web.dll"]
 ```
 
+```csharp src/MyBlog.Web/Endpoints/PostMarkdownEndpoints.cs
+using System.Text;
+using Microsoft.Net.Http.Headers;
+using MyBlog.Core.Interfaces;
+using MyBlog.Core.Services;
+
+namespace MyBlog.Web.Endpoints;
+
+public static class PostMarkdownEndpoints
+{
+    public const string MediaType = "text/plain";
+
+    public static IEndpointRouteBuilder MapPostMarkdownEndpoints(this IEndpointRouteBuilder endpoints)
+    {
+        endpoints.MapGet("/post/{slug}.md", GetPostMarkdownAsync);
+
+        return endpoints;
+    }
+
+    public static string GetPath(string slug) => $"/post/{Uri.EscapeDataString(slug)}.md";
+
+    public static async Task<IResult> GetPostMarkdownAsync(
+        string slug,
+        HttpContext context,
+        IPostRepository postRepository)
+    {
+        var post = await postRepository.GetBySlugAsync(slug, context.RequestAborted);
+        if (post is null || !post.IsPublished)
+        {
+            return Results.NotFound();
+        }
+
+        var disposition = new ContentDispositionHeaderValue("inline");
+        disposition.SetHttpFileName($"{post.Slug}.md");
+
+        context.Response.Headers.ContentDisposition = disposition.ToString();
+        context.Response.Headers.XContentTypeOptions = "nosniff";
+
+        return Results.Text(PostMarkdownComposer.Compose(post), MediaType, Encoding.UTF8);
+    }
+}
+```
+
 ```csharp src/MyBlog.Web/Endpoints/RssEndpoints.cs
 using System.Text;
 using System.Xml;
@@ -13381,6 +13751,7 @@ app.MapGet("/api/images/{id:guid}", async (Guid id, IImageRepository imageReposi
 });
 
 app.MapRssEndpoints();
+app.MapPostMarkdownEndpoints();
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
@@ -14450,30 +14821,75 @@ function sharePost(title) {
         }).catch(function(err) {
             if (err.name !== 'AbortError') {
                 console.warn('Share failed, falling back to clipboard:', err.message);
-                copyToClipboard(url, shareBtn);
+                copyToClipboard(url, shareBtn, 'Link copied!');
             }
         });
     } else {
-        copyToClipboard(url, shareBtn);
+        copyToClipboard(url, shareBtn, 'Link copied!');
     }
 }
 
-function copyToClipboard(url, shareBtn) {
+function copyPostMarkdown(button) {
+    var markdownUrl = button.dataset.markdownUrl;
+
+    var fetchMarkdown = function() {
+        return fetch(markdownUrl, { credentials: 'same-origin' }).then(function(response) {
+            if (!response.ok) {
+                throw new Error('HTTP ' + response.status);
+            }
+            return response.text();
+        });
+    };
+
+    var copyFetchedMarkdown = function() {
+        fetchMarkdown().then(function(markdown) {
+            copyToClipboard(markdown, button, 'Copied!');
+        }).catch(function(err) {
+            console.error('Markdown fetch failed:', err);
+            showShareError(button, 'Copy failed');
+        });
+    };
+
+    var canWriteClipboardItem = window.isSecureContext &&
+        typeof window.ClipboardItem === 'function' &&
+        navigator.clipboard &&
+        typeof navigator.clipboard.write === 'function';
+
+    if (!canWriteClipboardItem) {
+        copyFetchedMarkdown();
+        return;
+    }
+
+    var item = new ClipboardItem({
+        'text/plain': fetchMarkdown().then(function(markdown) {
+            return new Blob([markdown], { type: 'text/plain' });
+        })
+    });
+
+    navigator.clipboard.write([item]).then(function() {
+        showShareSuccess(button, 'Copied!');
+    }).catch(function(err) {
+        console.warn('Clipboard write failed, retrying with text:', err);
+        copyFetchedMarkdown();
+    });
+}
+
+function copyToClipboard(text, button, successMessage) {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(url).then(function() {
-            showShareSuccess(shareBtn, 'Link copied!');
+        navigator.clipboard.writeText(text).then(function() {
+            showShareSuccess(button, successMessage);
         }).catch(function(err) {
             console.error('Clipboard API failed:', err);
-            fallbackCopyToClipboard(url, shareBtn);
+            fallbackCopyToClipboard(text, button, successMessage);
         });
     } else {
-        fallbackCopyToClipboard(url, shareBtn);
+        fallbackCopyToClipboard(text, button, successMessage);
     }
 }
 
-function fallbackCopyToClipboard(url, shareBtn) {
+function fallbackCopyToClipboard(text, button, successMessage) {
     var textArea = document.createElement('textarea');
-    textArea.value = url;
+    textArea.value = text;
     
     textArea.style.cssText = 'position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:none;outline:none;box-shadow:none;background:transparent;';
     
@@ -14501,14 +14917,14 @@ function fallbackCopyToClipboard(url, shareBtn) {
     document.body.removeChild(textArea);
 
     if (successful) {
-        showShareSuccess(shareBtn, 'Link copied!');
+        showShareSuccess(button, successMessage);
     } else {
-        showShareError(shareBtn, 'Copy failed');
+        showShareError(button, 'Copy failed');
     }
 }
 
 function showShareSuccess(shareBtn, message) {
-    if (!shareBtn) return;
+    if (!shareBtn || isShowingFeedback(shareBtn)) return;
 
     var originalHTML = shareBtn.innerHTML;
     shareBtn.classList.add('success');
@@ -14521,7 +14937,7 @@ function showShareSuccess(shareBtn, message) {
 }
 
 function showShareError(shareBtn, message) {
-    if (!shareBtn) return;
+    if (!shareBtn || isShowingFeedback(shareBtn)) return;
 
     var originalHTML = shareBtn.innerHTML;
     shareBtn.classList.add('error');
@@ -14531,6 +14947,10 @@ function showShareError(shareBtn, message) {
         shareBtn.classList.remove('error');
         shareBtn.innerHTML = originalHTML;
     }, 2000);
+}
+
+function isShowingFeedback(button) {
+    return button.classList.contains('success') || button.classList.contains('error');
 }
 
 window.themeManager.applyTheme(window.themeManager.initialTheme());
