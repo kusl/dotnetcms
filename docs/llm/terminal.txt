@@ -1,51 +1,103 @@
-kushal@fedora:~/src/dotnet/myblazorplayground$ mylogpath="/home/kushal/src/dotnet/MyBlog/docs/llm/output/$(date +%Y-%m-%d-%H-%M-%S).txt";cd ~/src/dotnet/MyBlog/ && pwd > ${mylogpath} && export DOTNET_CLI_TELEMETRY_OPTOUT=1 && (cd src && time dotnet format >> ${mylogpath}; time dotnet restore >> ${mylogpath}; time dotnet clean >> ${mylogpath}; time dotnet build >> ${mylogpath}; time dotnet run --project MyBlog.Tests/MyBlog.Tests.csproj >> ${mylogpath}; time dotnet list package >> ${mylogpath}; time dotnet list package --outdated >> ${mylogpath}); cd ~/src/dotnet/MyBlog/ >> ${mylogpath}; cat export.sh >> ${mylogpath}; time bash export.sh >> ${mylogpath}; cat run-e2e.sh >> ${mylogpath}; time bash run-e2e.sh >> ${mylogpath}; time bash run.sh >> ${mylogpath};
+kushal@fedora:~/src/dotnet/MyWeatherStudio$ dotnet --info
+.NET SDK:
+ Version:           11.0.100
+ Commit:            297acf930f
+ Workload version:  11.0.100.1
+ MSBuild version:   18.12.2-1.26529.118+297acf930
 
-real	0m8.517s
-user	0m15.194s
-sys	0m0.988s
+Runtime Environment:
+ OS Name:     fedora
+ OS Version:  45
+ OS Platform: Linux
+ RID:         fedora.45-x64
+ Base Path:   /usr/lib64/dotnet/sdk/11.0.100
 
-real	0m0.409s
-user	0m0.122s
-sys	0m0.027s
+.NET workloads installed:
+ [android]
+   Installation Source: SDK 11.0.100
+   Manifest Version:    37.2.31/11.0.100
+   Manifest Path:       /home/kushal/.dotnet/sdk-manifests/11.0.100/microsoft.net.sdk.android/37.2.31/WorkloadManifest.json
+   Install Type:        FileBased
 
-real	0m0.442s
-user	0m0.118s
+Configured to use workload sets when installing new manifests.
+
+Host:
+  Version:      11.0.0
+  Architecture: x64
+  Commit:       297acf930f
+
+.NET SDKs installed:
+  10.0.115 [/usr/lib64/dotnet/sdk]
+  11.0.100 [/usr/lib64/dotnet/sdk]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 10.0.15 [/usr/lib64/dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.AspNetCore.App 11.0.0 [/usr/lib64/dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.NETCore.App 10.0.15 [/usr/lib64/dotnet/shared/Microsoft.NETCore.App]
+  Microsoft.NETCore.App 11.0.0 [/usr/lib64/dotnet/shared/Microsoft.NETCore.App]
+
+Other architectures found:
+  None
+
+Environment variables:
+  Not set
+
+global.json file:
+  /home/kushal/src/dotnet/MyWeatherStudio/global.json
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download
+kushal@fedora:~/src/dotnet/MyWeatherStudio$ mylogpath="/home/kushal/src/dotnet/MyBlog/docs/llm/output/$(date +%Y-%m-%d-%H-%M-%S).txt";cd ~/src/dotnet/MyBlog/ && pwd > ${mylogpath} && export DOTNET_CLI_TELEMETRY_OPTOUT=1 && (cd src && time dotnet format >> ${mylogpath}; time dotnet restore >> ${mylogpath}; time dotnet clean >> ${mylogpath}; time dotnet build >> ${mylogpath}; time dotnet run --project MyBlog.Tests/MyBlog.Tests.csproj >> ${mylogpath}; time dotnet list package >> ${mylogpath}; time dotnet list package --outdated >> ${mylogpath}); cd ~/src/dotnet/MyBlog/ >> ${mylogpath}; cat export.sh >> ${mylogpath}; time bash export.sh >> ${mylogpath}; cat run-e2e.sh >> ${mylogpath}; time bash run-e2e.sh >> ${mylogpath}; time bash run.sh >> ${mylogpath};
+
+real	0m7.848s
+user	0m13.968s
+sys	0m0.798s
+
+real	0m0.392s
+user	0m0.102s
+sys	0m0.030s
+
+real	0m0.374s
+user	0m0.113s
 sys	0m0.032s
 
-real	0m6.282s
-user	0m0.476s
-sys	0m0.106s
+real	0m5.625s
+user	0m0.725s
+sys	0m0.160s
 
-real	0m42.945s
-user	0m48.732s
-sys	0m0.723s
+real	0m42.171s
+user	0m48.017s
+sys	0m0.682s
 
-real	0m1.143s
-user	0m0.817s
-sys	0m0.203s
+real	0m1.219s
+user	0m0.961s
+sys	0m0.297s
 
-real	0m1.884s
-user	0m1.084s
-sys	0m0.261s
+real	0m1.981s
+user	0m1.325s
+sys	0m0.287s
 
-real	0m1.664s
-user	0m0.775s
-sys	0m1.317s
+real	0m1.584s
+user	0m0.791s
+sys	0m1.256s
 
-real	0m25.221s
-user	0m3.906s
-sys	0m4.079s
-run.sh: logging to /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-11-25-08-26-39.txt
+real	0m23.799s
+user	0m3.637s
+sys	0m3.891s
+run.sh: logging to /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-12-01-17-43-55.txt
 [01] dotnet --info ...
 [01] dotnet --info -> ok (0s)
 [02] dotnet format ...
 [02] dotnet format -> ok (7s)
 [03] dotnet restore ...
-[03] dotnet restore -> ok (1s)
+[03] dotnet restore -> ok (0s)
 [04] dotnet clean ...
-[04] dotnet clean -> ok (0s)
+[04] dotnet clean -> ok (1s)
 [05] dotnet build ...
-[05] dotnet build -> ok (3s)
+[05] dotnet build -> ok (2s)
 [06] dotnet run (MyBlog.Tests) ...
 [06] dotnet run (MyBlog.Tests) -> ok (44s)
 [07] dotnet package list ...
@@ -53,39 +105,39 @@ run.sh: logging to /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-11-25-08-
 [08] dotnet package list --outdated ...
 [08] dotnet package list --outdated -> ok (1s)
 [09] outdated within major ...
-[09] outdated within major -> ok (1s)
+[09] outdated within major -> ok (2s)
 [10] podman --version ...
 [10] podman --version -> ok (0s)
 [11] podman-compose --version ...
-[11] podman-compose --version -> ok (1s)
+[11] podman-compose --version -> ok (0s)
 [12] git status ...
 [12] git status -> ok (0s)
 [13] export.sh ...
 [13] export.sh -> ok (1s)
 [14] run-e2e.sh ...
-[14] run-e2e.sh -> ok (25s)
+[14] run-e2e.sh -> ok (24s)
 
 ###############################################################################
 # SUMMARY
 ###############################################################################
   [PASS] dotnet --info                        exit=0    0s
   [PASS] dotnet format                        exit=0    7s
-  [PASS] dotnet restore                       exit=0    1s
-  [PASS] dotnet clean                         exit=0    0s
-  [PASS] dotnet build                         exit=0    3s
+  [PASS] dotnet restore                       exit=0    0s
+  [PASS] dotnet clean                         exit=0    1s
+  [PASS] dotnet build                         exit=0    2s
   [PASS] dotnet run (MyBlog.Tests)            exit=0    44s
   [PASS] dotnet package list                  exit=0    1s
   [PASS] dotnet package list --outdated       exit=0    1s
-  [PASS] outdated within major                exit=0    1s
+  [PASS] outdated within major                exit=0    2s
   [PASS] podman --version                     exit=0    0s
-  [PASS] podman-compose --version             exit=0    1s
+  [PASS] podman-compose --version             exit=0    0s
   [PASS] git status                           exit=0    0s
   [PASS] export.sh                            exit=0    1s
-  [PASS] run-e2e.sh                           exit=0    25s
+  [PASS] run-e2e.sh                           exit=0    24s
   Steps: 14  Failures: 0
-  Log: /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-11-25-08-26-39.txt
+  Log: /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-12-01-17-43-55.txt
 
-real	1m25.070s
-user	1m13.029s
-sys	0m7.542s
+real	1m22.218s
+user	1m12.080s
+sys	0m7.161s
 kushal@fedora:~/src/dotnet/MyBlog$ 
