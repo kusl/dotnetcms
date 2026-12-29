@@ -557,11 +557,11 @@ printf '%s\n' "$SUMMARY" >&2
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
-    <MicrosoftPackagesVersion>11.0.0</MicrosoftPackagesVersion>
-    <OpenTelemetryVersion>1.21.0</OpenTelemetryVersion>
+    <MicrosoftPackagesVersion>11.0.1</MicrosoftPackagesVersion>
+    <OpenTelemetryVersion>1.22.0</OpenTelemetryVersion>
 
-    <XUnitVersion>4.0.3</XUnitVersion>
-    <PlaywrightVersion>1.65.1</PlaywrightVersion>
+    <XUnitVersion>4.0.4</XUnitVersion>
+    <PlaywrightVersion>1.66.1</PlaywrightVersion>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,0 +1,1137 @@
+MyBlog run.sh
+  Started    : 2026-12-29T08:15:07-05:00
+  Repository : /home/kushal/src/dotnet/MyBlog
+  Branch     : main
+  Commit     : 94c81281e2a5d6715943b716a74df61d3eb9995b
+  OS         : Linux 7.3.11-300.fc45.x86_64 x86_64 GNU/Linux
+
+###############################################################################
+# STEP 1: dotnet --info
+###############################################################################
+$ dotnet --info
+
+.NET SDK:
+ Version:           11.0.101
+ Commit:            d203efbcc9
+ Workload version:  11.0.101.2
+ MSBuild version:   18.12.4-1.26569.104+d203efbcc
+
+Runtime Environment:
+ OS Name:     fedora
+ OS Version:  45
+ OS Platform: Linux
+ RID:         fedora.45-x64
+ Base Path:   /usr/lib64/dotnet/sdk/11.0.101
+
+.NET workloads installed:
+ [android]
+   Installation Source: SDK 11.0.100
+   Manifest Version:    37.2.65/11.0.100
+   Manifest Path:       /home/kushal/.dotnet/sdk-manifests/11.0.100/microsoft.net.sdk.android/37.2.65/WorkloadManifest.json
+   Install Type:        FileBased
+
+Configured to use workload sets when installing new manifests.
+
+Host:
+  Version:      11.0.1
+  Architecture: x64
+  Commit:       d203efbcc9
+
+.NET SDKs installed:
+  10.0.116 [/usr/lib64/dotnet/sdk]
+  11.0.101 [/usr/lib64/dotnet/sdk]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 10.0.16 [/usr/lib64/dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.AspNetCore.App 11.0.1 [/usr/lib64/dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.NETCore.App 10.0.16 [/usr/lib64/dotnet/shared/Microsoft.NETCore.App]
+  Microsoft.NETCore.App 11.0.1 [/usr/lib64/dotnet/shared/Microsoft.NETCore.App]
+
+Other architectures found:
+  None
+
+Environment variables:
+  DOTNET_CLI_TELEMETRY_OPTOUT              [1]
+  DOTNET_NOLOGO                            [1]
+
+global.json file:
+  /home/kushal/src/dotnet/MyBlog/src/global.json
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download
+
+[result] exit=0 duration=0s
+
+###############################################################################
+# STEP 2: dotnet format
+###############################################################################
+$ dotnet format
+
+
+[result] exit=0 duration=6s
+
+###############################################################################
+# STEP 3: dotnet restore
+###############################################################################
+$ dotnet restore
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+
+[result] exit=0 duration=0s
+
+###############################################################################
+# STEP 4: dotnet clean
+###############################################################################
+$ dotnet clean
+
+Build started 12/29/2026 8:15:13 AM.
+     1>Project "/home/kushal/src/dotnet/MyBlog/src/MyBlog.slnx" on node 1 (Clean target(s)).
+     1>ValidateSolutionConfiguration:
+         Building solution configuration "Debug|Any CPU".
+     1>Project "/home/kushal/src/dotnet/MyBlog/src/MyBlog.slnx" (1) is building "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/MyBlog.Infrastructure.csproj" (3) on node 2 (Clean target(s)).
+     3>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/bin/Debug/net11.0/MyBlog.Infrastructure.deps.json".
+     1>Project "/home/kushal/src/dotnet/MyBlog/src/MyBlog.slnx" (1) is building "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/MyBlog.Core.csproj" (5) on node 4 (Clean target(s)).
+     5>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/bin/Debug/net11.0/MyBlog.Core.deps.json".
+     3>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/bin/Debug/net11.0/MyBlog.Infrastructure.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/bin/Debug/net11.0/MyBlog.Infrastructure.pdb".
+     5>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/bin/Debug/net11.0/MyBlog.Core.dll".
+     3>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/bin/Debug/net11.0/MyBlog.Core.dll".
+     5>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/bin/Debug/net11.0/MyBlog.Core.pdb".
+     3>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/bin/Debug/net11.0/MyBlog.Core.pdb".
+     5>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/obj/Debug/net11.0/MyBlog.Core.GeneratedMSBuildEditorConfig.editorconfig".
+     3>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/obj/Debug/net11.0/MyBlog.Infrastructure.csproj.AssemblyReference.cache".
+     5>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/obj/Debug/net11.0/MyBlog.Core.AssemblyInfoInputs.cache".
+     3>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/obj/Debug/net11.0/MyBlog.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig".
+     5>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/obj/Debug/net11.0/MyBlog.Core.AssemblyInfo.cs".
+     3>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/obj/Debug/net11.0/MyBlog.Infrastructure.AssemblyInfoInputs.cache".
+     5>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/obj/Debug/net11.0/MyBlog.Core.csproj.CoreCompileInputs.cache".
+     3>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/obj/Debug/net11.0/MyBlog.Infrastructure.AssemblyInfo.cs".
+     5>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/obj/Debug/net11.0/MyBlog.Core.sourcelink.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/obj/Debug/net11.0/MyBlog.Core.dll".
+     3>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/obj/Debug/net11.0/MyBlog.Infrastructure.csproj.CoreCompileInputs.cache".
+     5>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/obj/Debug/net11.0/refint/MyBlog.Core.dll".
+     3>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/obj/Debug/net11.0/MyBlog.Infrastructure.sourcelink.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/obj/Debug/net11.0/MyBlog.I.50ADA1E9.Up2Date".
+     5>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/obj/Debug/net11.0/MyBlog.Core.pdb".
+     3>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/obj/Debug/net11.0/MyBlog.Infrastructure.dll".
+     5>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/obj/Debug/net11.0/ref/MyBlog.Core.dll".
+     3>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/obj/Debug/net11.0/refint/MyBlog.Infrastructure.dll".
+     5>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/obj/Debug/net11.0/MyBlog.C.C944C2A5.Up2Date".
+     3>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/obj/Debug/net11.0/MyBlog.Infrastructure.pdb".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/obj/Debug/net11.0/ref/MyBlog.Infrastructure.dll".
+     1>Project "/home/kushal/src/dotnet/MyBlog/src/MyBlog.slnx" (1) is building "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/MyBlog.E2E.csproj" (6) on node 5 (Clean target(s)).
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.Web.deps.json".
+     1>Project "/home/kushal/src/dotnet/MyBlog/src/MyBlog.slnx" (1) is building "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/MyBlog.Web.csproj" (2) on node 1 (Clean target(s)).
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/appsettings.Development.json".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.Web.runtimeconfig.json".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/appsettings.json".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.Web.runtimeconfig.dev.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/appsettings.Development.json".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/MyBlog.Web.staticwebassets.runtime.json".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/appsettings.json".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/MyBlog.Web.staticwebassets.endpoints.json".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.Web.staticwebassets.runtime.json".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/MyBlog.Web".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.Web.staticwebassets.endpoints.json".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/MyBlog.Web.deps.json".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.Web".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/MyBlog.Web.runtimeconfig.json".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/node/darwin-arm64/node".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/MyBlog.Web.runtimeconfig.dev.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/MyBlog.Web.dll".
+     5>Done Building Project "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/MyBlog.Core.csproj" (Clean target(s)).
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/MyBlog.Web.pdb".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/Microsoft.Data.Sqlite.dll".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/node/darwin-x64/node".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/Microsoft.EntityFrameworkCore.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/Microsoft.EntityFrameworkCore.Abstractions.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/Microsoft.EntityFrameworkCore.Relational.dll".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/node/linux-arm64/node".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/Microsoft.EntityFrameworkCore.Sqlite.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/Microsoft.Extensions.DependencyModel.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/OpenTelemetry.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/OpenTelemetry.Api.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/OpenTelemetry.Extensions.Hosting.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/SQLitePCLRaw.batteries_v2.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/SQLitePCLRaw.core.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/SQLitePCLRaw.provider.e_sqlite3.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/android-arm/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/android-arm64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/android-x64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/android-x86/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/browser-wasm/nativeassets/net9.0/e_sqlite3.a".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/ios-arm/native/e_sqlite3.a".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/ios-arm64/native/e_sqlite3.a".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/iossimulator-arm64/native/e_sqlite3.a".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/iossimulator-x64/native/e_sqlite3.a".
+     1>Project "/home/kushal/src/dotnet/MyBlog/src/MyBlog.slnx" (1) is building "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/MyBlog.Tests.csproj" (4) on node 3 (Clean target(s)).
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Web.deps.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Web.runtimeconfig.json".
+     3>Done Building Project "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/MyBlog.Infrastructure.csproj" (Clean target(s)).
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Web.runtimeconfig.dev.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/appsettings.Development.json".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-arm/native/libe_sqlite3.so".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/appsettings.json".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-arm64/native/libe_sqlite3.so".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Web.staticwebassets.runtime.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Web.staticwebassets.endpoints.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Web".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-armel/native/libe_sqlite3.so".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Tests".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Tests.deps.json".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-mips64/native/libe_sqlite3.so".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Tests.runtimeconfig.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Tests.runtimeconfig.dev.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Tests.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-musl-arm/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-musl-arm64/native/libe_sqlite3.so".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Tests.pdb".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/Microsoft.ApplicationInsights.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-musl-riscv64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-musl-s390x/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-musl-x64/native/libe_sqlite3.so".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/Microsoft.Bcl.AsyncInterfaces.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-ppc64le/native/libe_sqlite3.so".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/Microsoft.Data.Sqlite.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/Microsoft.EntityFrameworkCore.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-riscv64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-s390x/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-x64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/linux-x86/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/maccatalyst-arm64/native/libe_sqlite3.dylib".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/maccatalyst-x64/native/libe_sqlite3.dylib".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/osx-arm64/native/libe_sqlite3.dylib".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/osx-x64/native/libe_sqlite3.dylib".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/Microsoft.EntityFrameworkCore.Abstractions.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/win-arm64/native/e_sqlite3.dll".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/Microsoft.EntityFrameworkCore.Relational.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/win-x64/native/e_sqlite3.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/runtimes/win-x86/native/e_sqlite3.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/MyBlog.Core.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/MyBlog.Infrastructure.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/MyBlog.Infrastructure.pdb".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/MyBlog.Core.pdb".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/MyBlog.Web.csproj.AssemblyReference.cache".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/HotReload/Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/Microsoft.EntityFrameworkCore.Sqlite.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/HotReload/Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/HotReload/Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/Microsoft.Extensions.DependencyModel.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/Microsoft.Testing.Extensions.Telemetry.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/HotReload/browser-tools-key.public.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/HotReload/browser-tools-key.private.json".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/Microsoft.Testing.Extensions.TrxReport.Abstractions.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/rpswa.dswa.cache.json".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/Microsoft.Testing.Platform.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/MyBlog.Web.GeneratedMSBuildEditorConfig.editorconfig".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/MyBlog.Web.AssemblyInfoInputs.cache".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/node/linux-x64/node".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/MyBlog.Web.AssemblyInfo.cs".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/MyBlog.Web.csproj.CoreCompileInputs.cache".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/MyBlog.Web.MvcApplicationPartsAssemblyInfo.cache".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/MyBlog.Web.sourcelink.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/rjimswa.dswa.cache.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/rjsmrazor.dswa.cache.json".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/Microsoft.Testing.Extensions.MSBuild.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/OpenTelemetry.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/OpenTelemetry.Api.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/rjsmcshtml.dswa.cache.json".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/jsmodules/jsmodules.build.manifest.json".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/OpenTelemetry.Extensions.Hosting.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/SQLitePCLRaw.batteries_v2.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/SQLitePCLRaw.core.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/SQLitePCLRaw.provider.e_sqlite3.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/xunit.v3.assert.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/scopedcss.cache".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/Components/Pages/About.razor.rz.scp.css".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/xunit.v3.common.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/Components/Pages/Admin/ChangePassword.razor.rz.scp.css".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/xunit.v3.mtp-v2.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/Components/Pages/Admin/Dashboard.razor.rz.scp.css".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/xunit.v3.core.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/Components/Pages/Admin/ImageManager.razor.rz.scp.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/Components/Pages/Admin/PostEditor.razor.rz.scp.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/Components/Pages/Admin/UserEditor.razor.rz.scp.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/Components/Pages/Admin/UserList.razor.rz.scp.css".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/xunit.v3.runner.common.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/Components/Pages/Login.razor.rz.scp.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/Components/Pages/PostDetail.razor.rz.scp.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/Components/Shared/Footer.razor.rz.scp.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/Components/Shared/PostCard.razor.rz.scp.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/Components/Shared/ReaderBadge.razor.rz.scp.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/Components/Shared/ThemeSwitcher.razor.rz.scp.css".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/xunit.v3.runner.inproc.console.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/bundle/MyBlog.Web.styles.css".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/cs/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/scopedcss/projectbundle/MyBlog.Web.bundle.scp.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/compressed/obgj2g3ah2-{0}-we4vly74cy-we4vly74cy.gz".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/de/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/compressed/jq1iiagcrt-{0}-dv49m9zzii-dv49m9zzii.gz".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/es/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/compressed/ccvegg7zyb-{0}-qt4aai34of-qt4aai34of.gz".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/fr/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/compressed/82kw0rp2zf-{0}-dp7ga6c4pe-dp7ga6c4pe.gz".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/it/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/compressed/9292njuc7c-{0}-ejc9ch39g8-ejc9ch39g8.gz".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/ja/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/compressed/o4b6igg9d4-{0}-uwqjbfs957-uwqjbfs957.gz".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/ko/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/compressed/fnd36zywb3-{0}-w10ixll49v-w10ixll49v.gz".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/pl/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/pt-BR/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/compressed/pn88bwy0ib-{0}-c6gkm4tjcq-c6gkm4tjcq.gz".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/ru/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/compressed/obofr35nxg-{0}-vl87z766ws-vl87z766ws.gz".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/tr/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/compressed/j981w2gf45-{0}-v3iln6wev3-v3iln6wev3.gz".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/zh-Hans/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/compressed/9o7lialar9-{0}-cmfbc7hpac-cmfbc7hpac.gz".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/compressed/frqkhsi4xe-{0}-cmfbc7hpac-cmfbc7hpac.gz".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/zh-Hant/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/cs/Microsoft.Testing.Platform.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/staticwebassets.build.json".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/de/Microsoft.Testing.Platform.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/staticwebassets.build.json.cache".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/es/Microsoft.Testing.Platform.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/staticwebassets.development.json".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/fr/Microsoft.Testing.Platform.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/staticwebassets.build.endpoints.json".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/it/Microsoft.Testing.Platform.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/swae.build.ex.cache".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/ja/Microsoft.Testing.Platform.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/MyBlog.Web.csproj.Up2Date".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/ko/Microsoft.Testing.Platform.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/MyBlog.Web.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/refint/MyBlog.Web.dll".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/pl/Microsoft.Testing.Platform.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/MyBlog.Web.pdb".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/pt-BR/Microsoft.Testing.Platform.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/MyBlog.Web.genruntimeconfig.cache".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/ru/Microsoft.Testing.Platform.resources.dll".
+     2>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/obj/Debug/net11.0/ref/MyBlog.Web.dll".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/tr/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/zh-Hans/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/zh-Hant/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/cs/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/de/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/es/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/fr/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/it/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/ja/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/ko/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/pl/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/pt-BR/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/ru/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/tr/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/zh-Hans/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/zh-Hant/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/android-arm/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/android-arm64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/android-x64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/android-x86/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/browser-wasm/nativeassets/net9.0/e_sqlite3.a".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/ios-arm/native/e_sqlite3.a".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/ios-arm64/native/e_sqlite3.a".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/iossimulator-arm64/native/e_sqlite3.a".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/node/win32_x64/node.exe".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/iossimulator-x64/native/e_sqlite3.a".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-arm/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-arm64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-armel/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-mips64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-musl-arm/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-musl-arm64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-musl-riscv64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-musl-s390x/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-musl-x64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-ppc64le/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-riscv64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-s390x/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-x64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/linux-x86/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/maccatalyst-arm64/native/libe_sqlite3.dylib".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/maccatalyst-x64/native/libe_sqlite3.dylib".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/osx-arm64/native/libe_sqlite3.dylib".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/osx-x64/native/libe_sqlite3.dylib".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/win-arm64/native/e_sqlite3.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/win-x64/native/e_sqlite3.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/runtimes/win-x86/native/e_sqlite3.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Core.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Infrastructure.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Web.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Core.pdb".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Web.pdb".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Infrastructure.pdb".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/MyBlog.Tests.csproj.AssemblyReference.cache".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/node/LICENSE".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/MyBlog.Tests.GeneratedMSBuildEditorConfig.editorconfig".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/MyBlog.Tests.gentestingplatformentrypointinputcache.cache".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/install_media_pack.ps1".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/MyBlog.Tests.genautoregisteredextensionsinputcache.cache".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/install_webkit_wsl.ps1".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/SelfRegisteredExtensions.cs".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_chrome_beta_linux.sh".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_chrome_beta_mac.sh".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/MyBlog.Tests.xUnit.v3.EntryPoint.cache".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_chrome_beta_win.ps1".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/XunitAutoGeneratedEntryPoint.cs".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_chrome_stable_linux.sh".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/MyBlog.Tests.AssemblyInfoInputs.cache".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_chrome_stable_mac.sh".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/MyBlog.Tests.AssemblyInfo.cs".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_chrome_stable_win.ps1".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/MyBlog.Tests.csproj.CoreCompileInputs.cache".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_msedge_beta_linux.sh".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/MyBlog.Tests.sourcelink.json".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_msedge_beta_mac.sh".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/MyBlog.T.6ACAEDA8.Up2Date".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_msedge_beta_win.ps1".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/MyBlog.Tests.dll".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_msedge_dev_linux.sh".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_msedge_dev_mac.sh".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/refint/MyBlog.Tests.dll".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_msedge_dev_win.ps1".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/MyBlog.Tests.pdb".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_msedge_stable_linux.sh".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/MyBlog.Tests.genruntimeconfig.cache".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_msedge_stable_mac.sh".
+     4>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/obj/Debug/net11.0/ref/MyBlog.Tests.dll".
+     6>CoreClean:
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/bin/reinstall_msedge_stable_win.ps1".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/browsers.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/cli.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/index.d.ts".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/index.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/index.mjs".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/bootstrap.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/coreBundle.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/entry/cliDaemon.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/entry/dashboardApp.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/entry/mcp.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/entry/oopBrowserDownload.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/package.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/server/chromium/appIcon.png".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/server/electron/loader.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/serverRegistry.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/serverRegistry.js.LICENSE".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/cli-client/channelSessions.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/cli-client/cli.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/cli-client/help.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/cli-client/minimist.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/cli-client/output.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/cli-client/program.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/cli-client/registry.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/cli-client/session.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/dashboard/appIcon.png".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-cli/references/element-attributes.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-cli/references/playwright-tests.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-cli/references/pr-attachments.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-cli/references/request-mocking.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-cli/references/running-code.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-cli/references/session-management.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-cli/references/storage-state.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-cli/references/test-generation.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-cli/references/tracing.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-cli/references/video-recording.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-cli/SKILL.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-component-testing/references/gallery-spec.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-component-testing/references/migration.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-component-testing/references/react.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-component-testing/references/typing.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-component-testing/references/vue.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-component-testing/SKILL.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-component-testing/templates/react/button.spec.ts".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-component-testing/templates/react/Button.story.tsx".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-component-testing/templates/vue/button.spec.ts".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-component-testing/templates/vue/Button.story.ts".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/skills/playwright-trace/SKILL.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/utils/extension.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/tools/utils/socketConnection.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/utilsBundle.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/utilsBundle.js.LICENSE".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/dashboard/assets/codeMirrorModule--QdMvsKi.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/dashboard/assets/codeMirrorModule-61rwMiq6.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/dashboard/assets/codicon-DCmgc-ay.ttf".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/dashboard/assets/firefox-1bWoP6pv.svg".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/dashboard/assets/firefox-beta-k3eOH_eK.svg".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/dashboard/assets/firefox-nightly-Cp5nfeDT.svg".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/dashboard/assets/index-B8KkiPKy.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/dashboard/assets/index-BnQkOdFO.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/dashboard/assets/safari-na3_-uQk.svg".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/dashboard/index.html".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/dashboard/playwright-logo.svg".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/htmlReport/index.html".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/htmlReport/report.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/htmlReport/report.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/recorder/assets/codeMirrorModule--QdMvsKi.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/recorder/assets/codeMirrorModule-BID8R1rM.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/recorder/assets/codicon-DCmgc-ay.ttf".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/recorder/assets/index-BAj9KkzD.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/recorder/assets/index-BZpYJZ-P.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/recorder/index.html".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/recorder/playwright-logo.svg".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/assets/codeMirrorModule-CSkp-Nts.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/assets/defaultSettingsView--egDycny.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/assets/modulepreload-polyfill-Dezn_h7o.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/assets/settingsView-B25beNj5.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/assets/urlMatch-DpjG71V2.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/assets/workbench-B9SN2Xrl.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/assets/xtermModule-De31YXYn.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/codeMirrorModule.-QdMvsKi.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/codicon.DCmgc-ay.ttf".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/index.B_TqY17P.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/index.html".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/index.IyY9CuYx.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/manifest.webmanifest".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/playwright-logo.svg".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/settingsView.-tCPC-qy.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/snapshot.B_TRmHQN.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/snapshot.html".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/sw.bundle.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/uiMode.CYhuZWit.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/uiMode.dvQd-psC.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/uiMode.html".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/uiModeTrace.D_UqoIMH.js".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/uiModeTrace.html".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/workbench.qi5fVBrO.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/vite/traceViewer/xtermModule.kHJ-D0s7.css".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/webp_codec.LICENSE".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/webp_codec.wasm".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/lib/xdg-open".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/LICENSE".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/NOTICE".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/package.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/README.md".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/ThirdPartyNotices.txt".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/types/protocol.d.ts".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/types/structs.d.ts".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/.playwright/package/types/types.d.ts".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/playwright.ps1".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.E2E".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.E2E.deps.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.E2E.runtimeconfig.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.E2E.runtimeconfig.dev.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.E2E.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.E2E.pdb".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/Microsoft.ApplicationInsights.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/Microsoft.Bcl.AsyncInterfaces.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/Microsoft.Data.Sqlite.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/Microsoft.EntityFrameworkCore.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/Microsoft.EntityFrameworkCore.Abstractions.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/Microsoft.EntityFrameworkCore.Relational.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/Microsoft.EntityFrameworkCore.Sqlite.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/Microsoft.Extensions.DependencyModel.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/Microsoft.Playwright.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/Microsoft.Testing.Extensions.Telemetry.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/Microsoft.Testing.Extensions.TrxReport.Abstractions.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/Microsoft.Testing.Platform.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/Microsoft.Testing.Extensions.MSBuild.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/OpenTelemetry.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/OpenTelemetry.Api.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/OpenTelemetry.Api.ProviderBuilderExtensions.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/OpenTelemetry.Exporter.OpenTelemetryProtocol.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/OpenTelemetry.Extensions.Hosting.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/SQLitePCLRaw.batteries_v2.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/SQLitePCLRaw.core.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/SQLitePCLRaw.provider.e_sqlite3.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/xunit.v3.assert.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/xunit.v3.common.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/xunit.v3.mtp-v2.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/xunit.v3.core.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/xunit.v3.runner.common.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/xunit.v3.runner.inproc.console.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/cs/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/de/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/es/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/fr/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/it/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/ja/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/ko/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/pl/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/pt-BR/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/ru/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/tr/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/zh-Hans/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/zh-Hant/Microsoft.Testing.Extensions.Telemetry.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/cs/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/de/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/es/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/fr/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/it/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/ja/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/ko/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/pl/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/pt-BR/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/ru/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/tr/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/zh-Hans/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/zh-Hant/Microsoft.Testing.Platform.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/cs/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/de/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/es/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/fr/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/it/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/ja/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/ko/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/pl/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/pt-BR/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/ru/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/tr/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/zh-Hans/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/zh-Hant/Microsoft.Testing.Extensions.MSBuild.resources.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/android-arm/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/android-arm64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/android-x64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/android-x86/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/browser-wasm/nativeassets/net9.0/e_sqlite3.a".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/ios-arm/native/e_sqlite3.a".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/ios-arm64/native/e_sqlite3.a".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/iossimulator-arm64/native/e_sqlite3.a".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/iossimulator-x64/native/e_sqlite3.a".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-arm/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-arm64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-armel/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-mips64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-musl-arm/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-musl-arm64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-musl-riscv64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-musl-s390x/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-musl-x64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-ppc64le/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-riscv64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-s390x/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-x64/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/linux-x86/native/libe_sqlite3.so".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/maccatalyst-arm64/native/libe_sqlite3.dylib".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/maccatalyst-x64/native/libe_sqlite3.dylib".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/osx-arm64/native/libe_sqlite3.dylib".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/osx-x64/native/libe_sqlite3.dylib".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/win-arm64/native/e_sqlite3.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/win-x64/native/e_sqlite3.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/runtimes/win-x86/native/e_sqlite3.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.Core.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.Infrastructure.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.Web.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.Web.pdb".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.Core.pdb".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.Infrastructure.pdb".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/MyBlog.E2E.csproj.AssemblyReference.cache".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/MyBlog.E2E.GeneratedMSBuildEditorConfig.editorconfig".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/MyBlog.E2E.gentestingplatformentrypointinputcache.cache".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/MyBlog.E2E.genautoregisteredextensionsinputcache.cache".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/SelfRegisteredExtensions.cs".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/MyBlog.E2E.xUnit.v3.EntryPoint.cache".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/XunitAutoGeneratedEntryPoint.cs".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/MyBlog.E2E.AssemblyInfoInputs.cache".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/MyBlog.E2E.AssemblyInfo.cs".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/MyBlog.E2E.csproj.CoreCompileInputs.cache".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/MyBlog.E2E.sourcelink.json".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/MyBlog.E2E.csproj.Up2Date".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/MyBlog.E2E.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/refint/MyBlog.E2E.dll".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/MyBlog.E2E.pdb".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/MyBlog.E2E.genruntimeconfig.cache".
+         Deleting file "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/obj/Debug/net11.0/ref/MyBlog.E2E.dll".
+     2>Done Building Project "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/MyBlog.Web.csproj" (Clean target(s)).
+     4>Done Building Project "/home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/MyBlog.Tests.csproj" (Clean target(s)).
+     6>Done Building Project "/home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/MyBlog.E2E.csproj" (Clean target(s)).
+     1>Done Building Project "/home/kushal/src/dotnet/MyBlog/src/MyBlog.slnx" (Clean target(s)).
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.09
+
+[result] exit=0 duration=1s
+
+###############################################################################
+# STEP 5: dotnet build
+###############################################################################
+$ dotnet build
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  MyBlog.Core -> /home/kushal/src/dotnet/MyBlog/src/MyBlog.Core/bin/Debug/net11.0/MyBlog.Core.dll
+  MyBlog.Infrastructure -> /home/kushal/src/dotnet/MyBlog/src/MyBlog.Infrastructure/bin/Debug/net11.0/MyBlog.Infrastructure.dll
+  MyBlog.Web -> /home/kushal/src/dotnet/MyBlog/src/MyBlog.Web/bin/Debug/net11.0/MyBlog.Web.dll
+  MyBlog.E2E -> /home/kushal/src/dotnet/MyBlog/src/MyBlog.E2E/bin/Debug/net11.0/MyBlog.E2E.dll
+  MyBlog.Tests -> /home/kushal/src/dotnet/MyBlog/src/MyBlog.Tests/bin/Debug/net11.0/MyBlog.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.16
+
+[result] exit=0 duration=1s
+
+###############################################################################
+# STEP 6: dotnet run (MyBlog.Tests)
+###############################################################################
+$ dotnet run --project MyBlog.Tests/MyBlog.Tests.csproj
+
+xUnit.net v3 In-Process Runner v4.0.4+bc682a7565 (64-bit .NET 11.0.1)
+[37m  Discovering: MyBlog.Tests
+[0m[37m  Discovered:  MyBlog.Tests
+[0m[37m  Starting:    MyBlog.Tests
+[0m[37m  Finished:    MyBlog.Tests (ID = '1cec894d0b0bd6c0badc3c86e2c5d32dab6e86a6bc76e60ed01e0a600ab602cc')
+[0m[37m=== TEST EXECUTION SUMMARY ===
+[0m[37m   MyBlog.Tests  Total: 309, Errors: 0, Failed: 0, Skipped: 0, Not Run: 0, Time: 39.945s
+[0m[0m
+[result] exit=0 duration=41s
+
+###############################################################################
+# STEP 7: dotnet package list
+###############################################################################
+$ dotnet package list
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+Project 'MyBlog.Core' has the following package references
+   [net11.0]: No packages were found for this framework.
+Project 'MyBlog.E2E' has the following package references
+   [net11.0]: 
+   Top-level Package           Requested   Resolved
+   > Microsoft.Playwright      1.66.1      1.66.1  
+   > xunit.v3                  4.0.4       4.0.4   
+
+Project 'MyBlog.Infrastructure' has the following package references
+   [net11.0]: 
+   Top-level Package                           Requested   Resolved
+   > Microsoft.EntityFrameworkCore.Sqlite      11.0.1      11.0.1  
+   > OpenTelemetry                             1.22.0      1.22.0  
+
+Project 'MyBlog.Tests' has the following package references
+   [net11.0]: 
+   Top-level Package      Requested   Resolved
+   > xunit.v3             4.0.4       4.0.4   
+
+Project 'MyBlog.Web' has the following package references
+   [net11.0]: 
+   Top-level Package                                      Requested    Resolved
+   > Microsoft.AspNetCore.App.Internal.Assets       (A)   [11.0.1, )   11.0.1  
+   > OpenTelemetry.Exporter.OpenTelemetryProtocol         1.22.0       1.22.0  
+   > OpenTelemetry.Extensions.Hosting                     1.22.0       1.22.0  
+
+(A) : Auto-referenced package.
+
+[result] exit=0 duration=1s
+
+###############################################################################
+# STEP 8: dotnet package list --outdated
+###############################################################################
+$ dotnet package list --outdated
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+
+The given project `MyBlog.Core` has no updates given the current sources.
+The given project `MyBlog.E2E` has no updates given the current sources.
+The given project `MyBlog.Infrastructure` has no updates given the current sources.
+The given project `MyBlog.Tests` has no updates given the current sources.
+The given project `MyBlog.Web` has no updates given the current sources.
+
+[result] exit=0 duration=2s
+
+###############################################################################
+# STEP 9: outdated within major
+###############################################################################
+$ dotnet package list --outdated --highest-minor
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+
+The following sources were used:
+   https://api.nuget.org/v3/index.json
+
+The given project `MyBlog.Core` has no updates given the current sources.
+The given project `MyBlog.E2E` has no updates given the current sources.
+The given project `MyBlog.Infrastructure` has no updates given the current sources.
+The given project `MyBlog.Tests` has no updates given the current sources.
+The given project `MyBlog.Web` has no updates given the current sources.
+
+[result] exit=0 duration=1s
+
+###############################################################################
+# STEP 10: podman --version
+###############################################################################
+$ podman --version
+
+podman version 6.2.1
+
+[result] exit=0 duration=0s
+
+###############################################################################
+# STEP 11: podman-compose --version
+###############################################################################
+$ podman-compose --version
+
+podman version 6.2.1
+podman-compose version 1.6.0
+
+[result] exit=0 duration=1s
+
+###############################################################################
+# STEP 12: git status
+###############################################################################
+$ git --no-pager status --short --branch
+
+## main...origin/main [ahead 3]
+ M docs/llm/dump.txt
+ M docs/llm/slim.md
+?? docs/llm/output/2026-12-29-08-12-40.txt
+?? docs/llm/output/2026-12-29-08-15-07.txt
+
+[result] exit=0 duration=0s
+
+###############################################################################
+# STEP 13: export.sh
+###############################################################################
+$ bash /home/kushal/src/dotnet/MyBlog/export.sh
+
+dump.txt: 177 files, 619346 bytes
+slim.md : 145 files, 464400 bytes
+
+[result] exit=0 duration=1s
+
+###############################################################################
+# STEP 14: run-e2e.sh
+###############################################################################
+$ bash /home/kushal/src/dotnet/MyBlog/run-e2e.sh
+
+[0;32m[INFO][0m Building images (layer cache makes unchanged builds fast)...
+STEP 1/16: FROM mcr.microsoft.com/dotnet/sdk:11.0
+[1/2] STEP 1/12: FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
+STEP 2/16: WORKDIR /src
+--> Using cache be95ce0c626cc122ced89ce014450e6a86b1c37892a914939afcb158bc2a1f94
+--> be95ce0c626c
+STEP 3/16: COPY Directory.Build.props .
+--> Using cache 401674a75ded1e7a9c0357174d0682187035a2eafa8ba92739051425fd99e942
+--> 401674a75ded
+STEP 4/16: COPY Directory.Packages.props .
+[1/2] STEP 2/12: WORKDIR /src
+--> Using cache be95ce0c626cc122ced89ce014450e6a86b1c37892a914939afcb158bc2a1f94
+--> be95ce0c626c
+[1/2] STEP 3/12: COPY Directory.Build.props .
+--> Using cache 62586a345eea27c05a7bef2ceae08337ca34c4718ea20c7d4323fb77a61400dc
+--> 62586a345eea
+STEP 5/16: COPY MyBlog.Core/MyBlog.Core.csproj MyBlog.Core/
+--> Using cache 401674a75ded1e7a9c0357174d0682187035a2eafa8ba92739051425fd99e942
+--> 401674a75ded
+[1/2] STEP 4/12: COPY Directory.Packages.props .
+--> Using cache 0f4f5ad14cddc43454fd2ef81aeaf310fc0f50d39dbc4b4ea862379b2b730471
+--> 0f4f5ad14cdd
+STEP 6/16: COPY MyBlog.Infrastructure/MyBlog.Infrastructure.csproj MyBlog.Infrastructure/
+--> Using cache 62586a345eea27c05a7bef2ceae08337ca34c4718ea20c7d4323fb77a61400dc
+--> 62586a345eea
+[1/2] STEP 5/12: COPY MyBlog.Core/MyBlog.Core.csproj MyBlog.Core/
+--> Using cache fc236efbdec8290b16903ea2720d17eded4d3e960de3610712db26b4f1248945
+--> fc236efbdec8
+STEP 7/16: COPY MyBlog.Web/MyBlog.Web.csproj MyBlog.Web/
+--> Using cache 0f4f5ad14cddc43454fd2ef81aeaf310fc0f50d39dbc4b4ea862379b2b730471
+--> 0f4f5ad14cdd
+[1/2] STEP 6/12: COPY MyBlog.Infrastructure/MyBlog.Infrastructure.csproj MyBlog.Infrastructure/
+--> Using cache cc09712f164214b150a9d58b44e3d8b06eba7a8b5a6ed4eeabdc2a1ab95cb064
+--> cc09712f1642
+STEP 8/16: COPY MyBlog.E2E/MyBlog.E2E.csproj MyBlog.E2E/
+--> Using cache fc236efbdec8290b16903ea2720d17eded4d3e960de3610712db26b4f1248945
+--> fc236efbdec8
+[1/2] STEP 7/12: COPY MyBlog.Web/MyBlog.Web.csproj MyBlog.Web/
+--> Using cache 63cc8d6d15367015278fc043bedbd0b3748438183b9e8301195f009e44bd08a5
+--> 63cc8d6d1536
+STEP 9/16: RUN dotnet restore MyBlog.E2E/MyBlog.E2E.csproj
+--> Using cache db7e01e6ee4493f8eb503fd4957b9a60796b790b2979cc4aae68b32735c0f9f1
+--> db7e01e6ee44
+STEP 10/16: RUN mkdir PlaywrightInstaller     && printf '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies></PropertyGroup><ItemGroup><PackageReference Include="Microsoft.Playwright" /></ItemGroup></Project>\n' > PlaywrightInstaller/PlaywrightInstaller.csproj     && dotnet build PlaywrightInstaller/PlaywrightInstaller.csproj -c Release -o /tmp/playwright -p:TreatWarningsAsErrors=false     && test -f /tmp/playwright/Microsoft.Playwright.dll     && pwsh /tmp/playwright/playwright.ps1 install chromium --with-deps     && find /root/.cache/ms-playwright -maxdepth 1 -name 'chromium*' | grep -q .     && rm -rf PlaywrightInstaller /tmp/playwright /var/lib/apt/lists/*
+--> Using cache 057c0366c9de477a7f916ee1384e4310a4f8fde16d34e450ae2593555d0f78bb
+--> 057c0366c9de
+STEP 11/16: COPY . .
+--> Using cache cc09712f164214b150a9d58b44e3d8b06eba7a8b5a6ed4eeabdc2a1ab95cb064
+--> cc09712f1642
+[1/2] STEP 8/12: RUN dotnet restore MyBlog.Web/MyBlog.Web.csproj
+--> Using cache 87dada63a0671ba0ae1dac272c703a4ffc8425c8b72798fc0b4cfa582d5127df
+--> 87dada63a067
+[1/2] STEP 9/12: COPY MyBlog.Core/ MyBlog.Core/
+--> Using cache 71a31dde60dcdb0590a0eae40d5dce05653ad1213d35b52907817de44be5f427
+--> 71a31dde60dc
+STEP 12/16: RUN dotnet build MyBlog.E2E/MyBlog.E2E.csproj -c Release
+--> Using cache ae22fde541a1d34f948aac8dbf6e76a874cb0be657248b5acf3a69a089f339c6
+--> ae22fde541a1
+STEP 13/16: WORKDIR /src/MyBlog.E2E
+--> Using cache e5b9df36e52cdbab03933b85157e81e823c5b83d5971edaa5c89f9e4dfbbc726
+--> e5b9df36e52c
+STEP 14/16: ENV MYBLOG_BASE_URL=http://myblog-web:5000
+--> Using cache b8b4b1d8b411b64fce644f89b8891cd5ecef5b60df76619013e399e9b10401a7
+--> b8b4b1d8b411
+STEP 15/16: ENV PLAYWRIGHT_HEADLESS=true
+--> Using cache 34d36709fa66a981416edff72ff69a87b25e5e493fe97b32615177a1049321c4
+--> 34d36709fa66
+[1/2] STEP 10/12: COPY MyBlog.Infrastructure/ MyBlog.Infrastructure/
+--> Using cache 781bf20917d6dfad2444d17a44e205a9f8324e9f209573d4b093208a10670c6b
+--> 781bf20917d6
+STEP 16/16: ENTRYPOINT ["dotnet", "run", "-c", "Release", "--no-build"]
+--> Using cache 45a96c38c9c4fed4bddaf0c317bb634871a61997b36a4bac7a2f395ede00d133
+COMMIT myblog_myblog-e2e
+--> 45a96c38c9c4
+Successfully tagged localhost/myblog_myblog-e2e:latest
+45a96c38c9c4fed4bddaf0c317bb634871a61997b36a4bac7a2f395ede00d133
+--> Using cache 6fba798fcf7b5d4a413ea937aa78d86006250cc28cea6f3133c8327dbb014165
+--> 6fba798fcf7b
+[1/2] STEP 11/12: COPY MyBlog.Web/ MyBlog.Web/
+--> Using cache 7a87697acc6f0dba2da4406aed7ca2b0c973987093d0d8d3ed36de4cde55765a
+--> 7a87697acc6f
+[1/2] STEP 12/12: RUN dotnet publish MyBlog.Web/MyBlog.Web.csproj -c Release -o /app/publish
+--> Using cache 8a41edd077129beb99739a5e9fd4c46f13de95b7a36507c6c0286b82db2db60a
+--> 8a41edd07712
+[2/2] STEP 1/11: FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
+[2/2] STEP 2/11: WORKDIR /app
+--> Using cache f77cca91c9761d050743cffb9ef1edc65f7c3bdcf61010166a6f4ad5c7d1efc1
+--> f77cca91c976
+[2/2] STEP 3/11: RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+--> Using cache d447cd010ecec3a15e102f92bbf9498def9c439f5f212d333338f950f2a8dd43
+--> d447cd010ece
+[2/2] STEP 4/11: RUN useradd -m -s /bin/bash appuser && mkdir -p /app/data && chown appuser:appuser /app/data
+--> Using cache b7b72368778d77c3b75a2d87df8706c8eea720802c6b21185fb24f52ab866f43
+--> b7b72368778d
+[2/2] STEP 5/11: COPY --from=build --chown=appuser:appuser /app/publish .
+--> Using cache e4502a90bddc40419a099356db1fa87ff7a14ea8907e0539d3be7f20928ef2ce
+--> e4502a90bddc
+[2/2] STEP 6/11: ENV ASPNETCORE_URLS=http://+:5000
+--> Using cache ca9f3cb5cfd88343db5593f1be727a90cd31ab7b5cdd669d30a5711699eda996
+--> ca9f3cb5cfd8
+[2/2] STEP 7/11: ENV ASPNETCORE_ENVIRONMENT=Production
+--> Using cache b2c1c548f9c1b60b7b0ed76e20291ea78ba3a2cbdd3960415283291309218e8e
+--> b2c1c548f9c1
+[2/2] STEP 8/11: ENV ConnectionStrings__DefaultConnection="Data Source=/app/data/myblog.db"
+--> Using cache b76e7e7781b3a326e1c41a210b73d3fd39fcd6ddd1d06230f4d3beed1c3e7c4d
+--> b76e7e7781b3
+[2/2] STEP 9/11: USER appuser
+--> Using cache 9ee5edc787a29a6dbd6c580b6a1caad7626e29b3c9cb0fe49b50595e108044cf
+--> 9ee5edc787a2
+[2/2] STEP 10/11: EXPOSE 5000
+--> Using cache 0a803ed8723597c05238610f6a3788e21a9bcf9baa8d2c6bf4c3b90cb04608fd
+--> 0a803ed87235
+[2/2] STEP 11/11: ENTRYPOINT ["dotnet", "MyBlog.Web.dll"]
+--> Using cache 3d119af16c99ec123688285a7ac25f617a66725175ab84b157df1d8d91103e83
+[2/2] COMMIT myblog_myblog-web
+--> 3d119af16c99
+Successfully tagged localhost/myblog_myblog-web:latest
+3d119af16c99ec123688285a7ac25f617a66725175ab84b157df1d8d91103e83
+[0;32m[INFO][0m Starting MyBlog...
+9280050357a5bd78e05d2a304ed18cb9ca32e580f87b255766f5c11e97fb23fe
+70d853206ede97db4216f1c0deec8b5540c8451c5d4f4894ca7e66b02a1545cd
+myblog-web
+[0;32m[INFO][0m MyBlog is ready
+[0;32m[INFO][0m Running E2E tests...
+d9676fb43984127502ba9a87a839c671cc634a73510f575c10a189b2ab96f2dd
+[1;33m[myblog-e2e] |[0m xUnit.net v3 In-Process Runner v4.0.4+bc682a7565 (64-bit .NET 11.0.1)
+[1;33m[myblog-e2e] |[0m [37m  Discovering: MyBlog.E2E
+[1;33m[myblog-e2e] |[0m [0m[37m  Discovered:  MyBlog.E2E
+[1;33m[myblog-e2e] |[0m [0m[37m  Starting:    MyBlog.E2E
+[1;33m[myblog-e2e] |[0m [0m[37m  Finished:    MyBlog.E2E (ID = 'b551022754df80e0b6be19c1a073a28c94489aaa1911ee3dcc45e038ae79adf6')
+[1;33m[myblog-e2e] |[0m [0m[37m=== TEST EXECUTION SUMMARY ===
+[1;33m[myblog-e2e] |[0m [0m[37m   MyBlog.E2E  Total: 71, Errors: 0, Failed: 0, Skipped: 0, Not Run: 0, Time: 14.745s
+[1;33m[myblog-e2e] |[0m [0m[0m
+[0;32m[INFO][0m E2E tests passed
+
+[result] exit=0 duration=24s
+
+###############################################################################
+# SUMMARY
+###############################################################################
+  [PASS] dotnet --info                        exit=0    0s
+  [PASS] dotnet format                        exit=0    6s
+  [PASS] dotnet restore                       exit=0    0s
+  [PASS] dotnet clean                         exit=0    1s
+  [PASS] dotnet build                         exit=0    1s
+  [PASS] dotnet run (MyBlog.Tests)            exit=0    41s
+  [PASS] dotnet package list                  exit=0    1s
+  [PASS] dotnet package list --outdated       exit=0    2s
+  [PASS] outdated within major                exit=0    1s
+  [PASS] podman --version                     exit=0    0s
+  [PASS] podman-compose --version             exit=0    1s
+  [PASS] git status                           exit=0    0s
+  [PASS] export.sh                            exit=0    1s
+  [PASS] run-e2e.sh                           exit=0    24s
+  Steps: 14  Failures: 0
+  Log: /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-12-29-08-15-07.txt

@@ -1,90 +1,38 @@
 mylogpath="/home/kushal/src/dotnet/MyBlog/docs/llm/output/$(date +%Y-%m-%d-%H-%M-%S).txt";cd ~/src/dotnet/MyBlog/ && pwd > ${mylogpath} && export DOTNET_CLI_TELEMETRY_OPTOUT=1 && (cd src && time dotnet format >> ${mylogpath}; time dotnet restore >> ${mylogpath}; time dotnet clean >> ${mylogpath}; time dotnet build >> ${mylogpath}; time dotnet run --project MyBlog.Tests/MyBlog.Tests.csproj >> ${mylogpath}; time dotnet list package >> ${mylogpath}; time dotnet list package --outdated >> ${mylogpath}); cd ~/src/dotnet/MyBlog/ >> ${mylogpath}; cat export.sh >> ${mylogpath}; time bash export.sh >> ${mylogpath}; cat run-e2e.sh >> ${mylogpath}; time bash run-e2e.sh >> ${mylogpath}; time bash run.sh >> ${mylogpath};
 
-kushal@fedora:~/src/dotnet/MyImapDownloader$ mylogpath="/home/kushal/src/dotnet/MyBlog/docs/llm/output/$(date +%Y-%m-%d-%H-%M-%S).txt";cd ~/src/dotnet/MyBlog/ && pwd > ${mylogpath} && export DOTNET_CLI_TELEMETRY_OPTOUT=1 && (cd src && time dotnet format >> ${mylogpath}; time dotnet restore >> ${mylogpath}; time dotnet clean >> ${mylogpath}; time dotnet build >> ${mylogpath}; time dotnet run --project MyBlog.Tests/MyBlog.Tests.csproj >> ${mylogpath}; time dotnet list package >> ${mylogpath}; time dotnet list package --outdated >> ${mylogpath}); cd ~/src/dotnet/MyBlog/ >> ${mylogpath}; cat export.sh >> ${mylogpath}; time bash export.sh >> ${mylogpath}; cat run-e2e.sh >> ${mylogpath}; time bash run-e2e.sh >> ${mylogpath}; time bash run.sh >> ${mylogpath};
+kushal@fedora:~/src/dotnet/MyBlog$ mylogpath="/home/kushal/src/dotnet/MyBlog/docs/llm/output/$(date +%Y-%m-%d-%H-%M-%S).txt";cd ~/src/dotnet/MyBlog/ && pwd > ${mylogpath} && export DOTNET_CLI_TELEMETRY_OPTOUT=1 && (cd src && time dotnet format >> ${mylogpath}; time dotnet restore >> ${mylogpath}; time dotnet clean >> ${mylogpath}; time dotnet build >> ${mylogpath}; time dotnet run --project MyBlog.Tests/MyBlog.Tests.csproj >> ${mylogpath}; time dotnet list package >> ${mylogpath}; time dotnet list package --outdated >> ${mylogpath}); cd ~/src/dotnet/MyBlog/ >> ${mylogpath}; cat export.sh >> ${mylogpath}; time bash export.sh >> ${mylogpath}; cat run-e2e.sh >> ${mylogpath}; time bash run-e2e.sh >> ${mylogpath}; time bash run.sh >> ${mylogpath};
 
-real	0m7.151s
-user	0m14.530s
-sys	0m0.805s
+real	0m6.844s
+user	0m16.866s
+sys	0m0.775s
 
-real	0m0.263s
+real	0m0.245s
 user	0m0.110s
-sys	0m0.028s
+sys	0m0.030s
 
-real	0m0.230s
-user	0m0.110s
-sys	0m0.027s
-
-real	0m3.685s
-user	0m0.128s
+real	0m0.213s
+user	0m0.098s
 sys	0m0.037s
 
-real	0m41.257s
-user	0m46.948s
-sys	0m0.617s
+real	0m1.823s
+user	0m0.129s
+sys	0m0.034s
 
-real	0m1.215s
-user	0m1.098s
-sys	0m0.283s
+real	0m39.998s
+user	0m45.497s
+sys	0m0.648s
 
-real	0m1.882s
-user	0m1.120s
-sys	0m0.330s
+real	0m1.214s
+user	0m0.973s
+sys	0m0.275s
 
-real	0m1.550s
-user	0m0.823s
-sys	0m1.182s
-Trying to pull mcr.microsoft.com/dotnet/sdk:11.0...
-Trying to pull mcr.microsoft.com/dotnet/sdk:11.0...
-Getting image source signatures
-Copying blob 33258445ff1f [--------------------------------------] 0.0b / 156.0b
-Getting image source signatures
-Copying blob 33258445ff1f done   | 
-Copying blob e555e882af29 [--------------------------------------] 0.0b / 17.3MiB
-Copying blob e555e882af29 [>-------------------------------------] 526.0KiB / 17.3MiB | 11.1 MiB/s
-Copying blob 7347f6f3f377 [--------------------------------------] 0.0b / 40.2MiB
-Copying blob 7347f6f3f377 [--------------------------------------] 0.0b / 40.2MiB | 0.0 b/s
-Copying blob 98d1ddb72a88 [--------------------------------------] 0.0b / 3.5KiB
-Copying blob 98d1ddb72a88 [--------------------------------------] 0.0b / 3.5KiB | 0.0 b/s
-Copying blob 33258445ff1f done   | 
-Copying blob 33258445ff1f done   | 
-Copying blob 33258445ff1f done   | 
-Copying blob e555e882af29 done   | 
-Copying blob 33258445ff1f done   | 
-Copying blob 7347f6f3f377 done   | 
-Copying blob 33258445ff1f done   | 
-Copying blob e555e882af29 done   | 
-Copying blob 7347f6f3f377 done   | 
-Copying blob 98d1ddb72a88 done   | 
-Copying blob e8a1b793ad64 done   | 
-Copying blob 40ab1bb5fa98 done   | 
-Copying blob a86ab9ba3336 done   | 
-Copying blob 02c85e3142ed done   | 
-Copying blob e92f0c279276 done   | 
-Copying blob 915f95193dcd done   | 
-Copying blob 7508c9372e11 done   | 
-Copying blob c28ca81eb8eb done   | 
-Copying config 36bce7ae5e done   | 
-Writing manifest to image destination
-Trying to pull mcr.microsoft.com/dotnet/aspnet:11.0...
-Getting image source signatures
-Copying blob e8a1b793ad64 skipped: already exists  
-Copying blob 33258445ff1f skipped: already exists  
-Copying blob 98d1ddb72a88 skipped: already exists  
-Copying blob 40ab1bb5fa98 skipped: already exists  
-Copying blob e555e882af29 skipped: already exists  
-Copying blob a86ab9ba3336 skipped: already exists  
-Copying blob 7347f6f3f377 skipped: already exists  
-Copying config 884dac4477 done   | 
-Writing manifest to image destination
-debconf: unable to initialize frontend: Dialog
-debconf: (TERM is not set, so the dialog frontend is not usable.)
-debconf: falling back to frontend: Readline
-debconf: unable to initialize frontend: Readline
-debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 24.)
-debconf: falling back to frontend: Teletype
-debconf: unable to initialize frontend: Teletype
-debconf: (This frontend requires a controlling tty.)
-debconf: falling back to frontend: Noninteractive
+real	0m1.193s
+user	0m0.980s
+sys	0m0.274s
+
+real	0m1.525s
+user	0m0.799s
+sys	0m1.167s
 debconf: unable to initialize frontend: Dialog
 debconf: (TERM is not set, so the dialog frontend is not usable.)
 debconf: falling back to frontend: Readline
@@ -95,60 +43,60 @@ debconf: unable to initialize frontend: Teletype
 debconf: (This frontend requires a controlling tty.)
 debconf: falling back to frontend: Noninteractive
 
-real	2m6.249s
-user	1m28.726s
-sys	0m23.193s
-run.sh: logging to /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-12-29-08-07-20.txt
+real	1m33.248s
+user	1m12.857s
+sys	0m18.392s
+run.sh: logging to /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-12-29-08-15-07.txt
 [01] dotnet --info ...
 [01] dotnet --info -> ok (0s)
 [02] dotnet format ...
 [02] dotnet format -> ok (6s)
 [03] dotnet restore ...
-[03] dotnet restore -> ok (1s)
+[03] dotnet restore -> ok (0s)
 [04] dotnet clean ...
-[04] dotnet clean -> ok (0s)
+[04] dotnet clean -> ok (1s)
 [05] dotnet build ...
-[05] dotnet build -> ok (2s)
+[05] dotnet build -> ok (1s)
 [06] dotnet run (MyBlog.Tests) ...
 [06] dotnet run (MyBlog.Tests) -> ok (41s)
 [07] dotnet package list ...
-[07] dotnet package list -> ok (2s)
+[07] dotnet package list -> ok (1s)
 [08] dotnet package list --outdated ...
-[08] dotnet package list --outdated -> ok (1s)
+[08] dotnet package list --outdated -> ok (2s)
 [09] outdated within major ...
 [09] outdated within major -> ok (1s)
 [10] podman --version ...
 [10] podman --version -> ok (0s)
 [11] podman-compose --version ...
-[11] podman-compose --version -> ok (0s)
+[11] podman-compose --version -> ok (1s)
 [12] git status ...
 [12] git status -> ok (0s)
 [13] export.sh ...
-[13] export.sh -> ok (2s)
+[13] export.sh -> ok (1s)
 [14] run-e2e.sh ...
-[14] run-e2e.sh -> ok (22s)
+[14] run-e2e.sh -> ok (24s)
 
 ###############################################################################
 # SUMMARY
 ###############################################################################
   [PASS] dotnet --info                        exit=0    0s
   [PASS] dotnet format                        exit=0    6s
-  [PASS] dotnet restore                       exit=0    1s
-  [PASS] dotnet clean                         exit=0    0s
-  [PASS] dotnet build                         exit=0    2s
+  [PASS] dotnet restore                       exit=0    0s
+  [PASS] dotnet clean                         exit=0    1s
+  [PASS] dotnet build                         exit=0    1s
   [PASS] dotnet run (MyBlog.Tests)            exit=0    41s
-  [PASS] dotnet package list                  exit=0    2s
-  [PASS] dotnet package list --outdated       exit=0    1s
+  [PASS] dotnet package list                  exit=0    1s
+  [PASS] dotnet package list --outdated       exit=0    2s
   [PASS] outdated within major                exit=0    1s
   [PASS] podman --version                     exit=0    0s
-  [PASS] podman-compose --version             exit=0    0s
+  [PASS] podman-compose --version             exit=0    1s
   [PASS] git status                           exit=0    0s
-  [PASS] export.sh                            exit=0    2s
-  [PASS] run-e2e.sh                           exit=0    22s
+  [PASS] export.sh                            exit=0    1s
+  [PASS] run-e2e.sh                           exit=0    24s
   Steps: 14  Failures: 0
-  Log: /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-12-29-08-07-20.txt
+  Log: /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-12-29-08-15-07.txt
 
-real	1m17.489s
-user	1m8.678s
-sys	0m6.550s
+real	1m18.979s
+user	1m10.880s
+sys	0m7.440s
 kushal@fedora:~/src/dotnet/MyBlog$ 
