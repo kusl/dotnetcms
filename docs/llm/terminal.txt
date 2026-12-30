@@ -2,51 +2,42 @@ mylogpath="/home/kushal/src/dotnet/MyBlog/docs/llm/output/$(date +%Y-%m-%d-%H-%M
 
 kushal@fedora:~/src/dotnet/MyBlog$ mylogpath="/home/kushal/src/dotnet/MyBlog/docs/llm/output/$(date +%Y-%m-%d-%H-%M-%S).txt";cd ~/src/dotnet/MyBlog/ && pwd > ${mylogpath} && export DOTNET_CLI_TELEMETRY_OPTOUT=1 && (cd src && time dotnet format >> ${mylogpath}; time dotnet restore >> ${mylogpath}; time dotnet clean >> ${mylogpath}; time dotnet build >> ${mylogpath}; time dotnet run --project MyBlog.Tests/MyBlog.Tests.csproj >> ${mylogpath}; time dotnet list package >> ${mylogpath}; time dotnet list package --outdated >> ${mylogpath}); cd ~/src/dotnet/MyBlog/ >> ${mylogpath}; cat export.sh >> ${mylogpath}; time bash export.sh >> ${mylogpath}; cat run-e2e.sh >> ${mylogpath}; time bash run-e2e.sh >> ${mylogpath}; time bash run.sh >> ${mylogpath};
 
-real	0m6.844s
-user	0m16.866s
-sys	0m0.775s
+real	0m7.096s
+user	0m16.425s
+sys	0m0.701s
 
-real	0m0.245s
-user	0m0.110s
-sys	0m0.030s
-
-real	0m0.213s
+real	0m0.329s
 user	0m0.098s
-sys	0m0.037s
+sys	0m0.024s
 
-real	0m1.823s
-user	0m0.129s
-sys	0m0.034s
+real	0m0.341s
+user	0m0.097s
+sys	0m0.027s
 
-real	0m39.998s
-user	0m45.497s
-sys	0m0.648s
+real	0m5.438s
+user	0m0.404s
+sys	0m0.097s
 
-real	0m1.214s
-user	0m0.973s
-sys	0m0.275s
+real	0m40.658s
+user	0m46.114s
+sys	0m0.692s
 
-real	0m1.193s
-user	0m0.980s
-sys	0m0.274s
+real	0m1.194s
+user	0m0.994s
+sys	0m0.282s
 
-real	0m1.525s
-user	0m0.799s
-sys	0m1.167s
-debconf: unable to initialize frontend: Dialog
-debconf: (TERM is not set, so the dialog frontend is not usable.)
-debconf: falling back to frontend: Readline
-debconf: unable to initialize frontend: Readline
-debconf: (This frontend requires a controlling tty.)
-debconf: falling back to frontend: Teletype
-debconf: unable to initialize frontend: Teletype
-debconf: (This frontend requires a controlling tty.)
-debconf: falling back to frontend: Noninteractive
+real	0m1.980s
+user	0m1.261s
+sys	0m0.268s
 
-real	1m33.248s
-user	1m12.857s
-sys	0m18.392s
-run.sh: logging to /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-12-29-08-15-07.txt
+real	0m1.522s
+user	0m0.823s
+sys	0m1.127s
+
+real	0m21.083s
+user	0m3.175s
+sys	0m2.896s
+run.sh: logging to /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-12-30-08-10-18.txt
 [01] dotnet --info ...
 [01] dotnet --info -> ok (0s)
 [02] dotnet format ...
@@ -54,27 +45,27 @@ run.sh: logging to /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-12-29-08-
 [03] dotnet restore ...
 [03] dotnet restore -> ok (0s)
 [04] dotnet clean ...
-[04] dotnet clean -> ok (1s)
+[04] dotnet clean -> ok (0s)
 [05] dotnet build ...
-[05] dotnet build -> ok (1s)
+[05] dotnet build -> ok (3s)
 [06] dotnet run (MyBlog.Tests) ...
 [06] dotnet run (MyBlog.Tests) -> ok (41s)
 [07] dotnet package list ...
-[07] dotnet package list -> ok (1s)
+[07] dotnet package list -> ok (2s)
 [08] dotnet package list --outdated ...
-[08] dotnet package list --outdated -> ok (2s)
+[08] dotnet package list --outdated -> ok (1s)
 [09] outdated within major ...
 [09] outdated within major -> ok (1s)
 [10] podman --version ...
 [10] podman --version -> ok (0s)
 [11] podman-compose --version ...
-[11] podman-compose --version -> ok (1s)
+[11] podman-compose --version -> ok (0s)
 [12] git status ...
 [12] git status -> ok (0s)
 [13] export.sh ...
 [13] export.sh -> ok (1s)
 [14] run-e2e.sh ...
-[14] run-e2e.sh -> ok (24s)
+[14] run-e2e.sh -> ok (21s)
 
 ###############################################################################
 # SUMMARY
@@ -82,21 +73,21 @@ run.sh: logging to /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-12-29-08-
   [PASS] dotnet --info                        exit=0    0s
   [PASS] dotnet format                        exit=0    6s
   [PASS] dotnet restore                       exit=0    0s
-  [PASS] dotnet clean                         exit=0    1s
-  [PASS] dotnet build                         exit=0    1s
+  [PASS] dotnet clean                         exit=0    0s
+  [PASS] dotnet build                         exit=0    3s
   [PASS] dotnet run (MyBlog.Tests)            exit=0    41s
-  [PASS] dotnet package list                  exit=0    1s
-  [PASS] dotnet package list --outdated       exit=0    2s
+  [PASS] dotnet package list                  exit=0    2s
+  [PASS] dotnet package list --outdated       exit=0    1s
   [PASS] outdated within major                exit=0    1s
   [PASS] podman --version                     exit=0    0s
-  [PASS] podman-compose --version             exit=0    1s
+  [PASS] podman-compose --version             exit=0    0s
   [PASS] git status                           exit=0    0s
   [PASS] export.sh                            exit=0    1s
-  [PASS] run-e2e.sh                           exit=0    24s
+  [PASS] run-e2e.sh                           exit=0    21s
   Steps: 14  Failures: 0
-  Log: /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-12-29-08-15-07.txt
+  Log: /home/kushal/src/dotnet/MyBlog/docs/llm/output/2026-12-30-08-10-18.txt
 
-real	1m18.979s
-user	1m10.880s
-sys	0m7.440s
+real	1m16.079s
+user	1m10.493s
+sys	0m5.978s
 kushal@fedora:~/src/dotnet/MyBlog$ 
